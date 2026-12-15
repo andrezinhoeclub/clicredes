@@ -223,7 +223,7 @@
 
   async function iniciar() {
     const { data } = await sb.auth.getSession();
-    if (!data.session) { location.href = "index.html"; return; }
+    if (!data.session) { location.href = "entrar.html"; return; }
     const marcaAtual = await ClicMarca.carregar(sb);
     if (!marcaAtual) { location.href = "contas.html"; return; }
     const { data: cs } = await sb.from("contas_redes")
@@ -426,7 +426,7 @@
     desenharLista();
   });
   $("sincronizar").addEventListener("click", sincronizar);
-  $("sair").addEventListener("click", async () => { await sb.auth.signOut(); location.href = "index.html"; });
+  $("sair").addEventListener("click", async () => { await sb.auth.signOut(); location.href = "entrar.html"; });
 
   iniciar();
 </script>

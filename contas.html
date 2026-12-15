@@ -177,7 +177,7 @@
 
   async function iniciar() {
     const { data } = await sb.auth.getSession();
-    if (!data.session) { location.href = "index.html"; return; }
+    if (!data.session) { location.href = "entrar.html"; return; }
 
     marca = await ClicMarca.carregar(sb);
     if (!marca || pedirNova) {
@@ -284,7 +284,7 @@
 
   $("sair").addEventListener("click", async () => {
     await sb.auth.signOut();
-    location.href = "index.html";
+    location.href = "entrar.html";
   });
 
   iniciar();

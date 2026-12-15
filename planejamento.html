@@ -314,7 +314,7 @@
   // ---------- Carregar ----------
   async function iniciar() {
     const { data } = await sb.auth.getSession();
-    if (!data.session) { location.href = "index.html"; return; }
+    if (!data.session) { location.href = "entrar.html"; return; }
 
     marca = await ClicMarca.carregar(sb);
     if (!marca) { location.href = "contas.html"; return; }
@@ -899,7 +899,7 @@
     document.querySelectorAll("#modo button").forEach((x) => x.classList.toggle("on", x === b));
     carregarPosts();
   });
-  $("sair").addEventListener("click", async () => { await sb.auth.signOut(); location.href = "index.html"; });
+  $("sair").addEventListener("click", async () => { await sb.auth.signOut(); location.href = "entrar.html"; });
 
   iniciar();
 </script>
