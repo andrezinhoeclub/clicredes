@@ -3,386 +3,514 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clic Redes · Sites e aplicativos que vendem</title>
-<meta name="description" content="Clic Redes cria sites, aplicativos Android e sistemas sob medida: lista e portaria para casas noturnas, comunidades fechadas, apps de assinatura e muito mais.">
-<meta name="theme-color" content="#05070d">
+<title>Clic Redes · Estúdio de sites e aplicativos em Curitiba</title>
+<meta name="description" content="Estúdio de Curitiba que cria sites, aplicativos Android e sistemas sob medida. Veja os projetos no ar e monte seu orçamento em 1 minuto.">
+<meta name="theme-color" content="#f4f2ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clic Redes · Estúdio de sites e aplicativos em Curitiba">
+<meta property="og:description" content="Sites, apps Android e sistemas sob medida. Veja os projetos no ar e monte seu orçamento em 1 minuto.">
+<meta property="og:image" content="https://clicredes.com.br/img/eclub-site.jpg">
+<meta property="og:url" content="https://clicredes.com.br/">
+<link rel="canonical" href="https://clicredes.com.br/">
+
 <link rel="icon" type="image/png" href="icone-app.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05070d; --bg2:#0a0e18; --card:#0e1320; --linha:rgba(255,255,255,.08);
-  --texto:#e9eef6; --fraco:#8a96ab; --teal:#14b8a6; --ciano:#22d3ee; --violeta:#8b5cf6; --rosa:#f472b6; --ouro:#e8c26b;
-  --grad:linear-gradient(100deg,#14b8a6 0%,#22d3ee 45%,#8b5cf6 100%);
-  --titulo:"Space Grotesk","Inter Display","Inter",system-ui,sans-serif;
-  --corpo:"Inter",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --papel:#f4f2ee; --papel2:#ebe8e2; --branco:#fff; --tinta:#111312; --cinza:#5f645f; --linha:#dcd8d0;
+  --verde:#0f6b5c; --verde-claro:#d7efe7; --marca:#c8f169;
+  --sans:"Inter Tight","Inter Display","Inter",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --r:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--texto);font-family:var(--corpo);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* fundo tecnológico */
-.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.fundo .grade{position:absolute;inset:-50%;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;transform:perspective(900px) rotateX(55deg) translateY(-8%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 65%)}
-.fundo .bola{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:flutua 18s ease-in-out infinite alternate}
-.b1{width:520px;height:520px;background:#0d9488;top:-140px;left:-120px}
-.b2{width:460px;height:460px;background:#6d28d9;top:80px;right:-140px;animation-delay:-6s!important}
-.b3{width:380px;height:380px;background:#0891b2;top:620px;left:30%;opacity:.3!important;animation-delay:-11s!important}
-@keyframes flutua{to{transform:translate(60px,40px) scale(1.12)}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.progresso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--verde);z-index:60}
 
 /* topo */
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,7,13,.6);border-bottom:1px solid var(--linha)}
-.topo{display:flex;align-items:center;gap:28px;height:68px}
-.marca{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:700;font-size:19px;letter-spacing:-.02em}
-.marca svg{width:34px;height:34px}
-nav.menu{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--fraco)}
-nav.menu a:hover{color:var(--texto)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;font-size:14.5px;padding:11px 20px;border:1px solid var(--linha);transition:.2s}
-.btn-luz{background:var(--grad);color:#041014;border:0;box-shadow:0 8px 30px rgba(34,211,238,.25)}
-.btn-luz:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(34,211,238,.4)}
-.btn-vidro{background:rgba(255,255,255,.04)}
-.btn-vidro:hover{background:rgba(255,255,255,.08)}
+header{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+header.rolou{background:rgba(244,242,238,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linha)}
+.topo{display:flex;align-items:center;gap:30px;height:76px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.03em}
+.marca img{width:32px;height:32px;border-radius:9px}
+.menu{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--cinza)}
+.menu a{position:relative}
+.menu a::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:0;background:var(--tinta);transition:width .25s}
+.menu a:hover{color:var(--tinta)}.menu a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;font-size:15px;padding:13px 22px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:#000;box-shadow:0 10px 24px rgba(17,19,18,.18)}
+.btn-linha{border:1.5px solid var(--tinta)}
+.btn-linha:hover{background:var(--tinta);color:#fff}
+.btn .seta{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:var(--tinta);font-size:13px;transition:transform .25s}
+.btn:hover .seta{transform:rotate(-45deg)}
+.topo .area{font-size:15px;color:var(--cinza)}
+.topo .area:hover{color:var(--tinta)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:86px 0 70px}
-.selo{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--ciano);border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06);padding:6px 12px;border-radius:999px;margin-bottom:22px}
-.selo i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pisca 1.6s infinite}
-@keyframes pisca{50%{opacity:.35}}
-h1{font-family:var(--titulo);font-size:clamp(40px,5.6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
-.hero p.sub{color:var(--fraco);font-size:18px;max-width:520px;margin:22px 0 32px}
-.acoes{display:flex;gap:12px;flex-wrap:wrap}
-.numeros{display:flex;gap:34px;margin-top:44px}
-.numeros b{display:block;font-family:var(--titulo);font-size:30px;letter-spacing:-.02em}
-.numeros span{font-size:13px;color:var(--fraco)}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--cinza);background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:7px 14px 7px 10px;margin-bottom:28px}
+.status i{position:relative;width:9px;height:9px;border-radius:50%;background:#16a34a}
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#16a34a;animation:ping 1.8s infinite}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+h1{font-size:clamp(44px,6.4vw,88px);line-height:.98;letter-spacing:-.045em;font-weight:600}
+h1 .serif{font-size:1.06em}
+.troca{display:inline-block;position:relative;color:var(--verde)}
+.troca span{display:inline-block;animation:entra .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{transform:translateY(40%);opacity:0;filter:blur(4px)}}
+.hero .sub{font-size:19px;color:var(--cinza);max-width:520px;margin:26px 0 34px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.provas{display:flex;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid var(--linha);flex-wrap:wrap}
+.provas div{font-size:14px;color:var(--cinza);line-height:1.35}
+.provas b{display:block;color:var(--tinta);font-size:15px}
 
-/* palco do hero: código + celulares */
-.palco{position:relative;height:520px}
-.codigo{position:absolute;top:70px;left:0;width:72%;background:rgba(14,19,32,.85);border:1px solid var(--linha);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;backdrop-filter:blur(10px)}
-.codigo .barra{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--linha)}
-.codigo .barra i{width:11px;height:11px;border-radius:50%;background:#2a3245}
-.codigo .barra i:nth-child(1){background:#ff5f57}.codigo .barra i:nth-child(2){background:#febc2e}.codigo .barra i:nth-child(3){background:#28c840}
-.codigo .barra span{margin-left:10px;font-family:var(--mono);font-size:11.5px;color:var(--fraco)}
-.codigo pre{font-family:var(--mono);font-size:12.5px;line-height:1.75;padding:16px 18px 20px;color:#c9d4e5;white-space:pre}
-.k{color:#c084fc}.s{color:#5eead4}.f{color:#7dd3fc}.c{color:#56627a}.n{color:#fbbf24}
-.cursor{display:inline-block;width:8px;height:15px;background:var(--ciano);vertical-align:-2px;animation:pisca 1s steps(1) infinite}
+/* pilha de telas reais no hero */
+.pilha{position:relative;height:560px;perspective:1400px}
+.tela{position:absolute;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(17,19,18,.35),0 0 0 1px rgba(17,19,18,.08);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer}
+.tela img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tela.pc{width:100%;aspect-ratio:1400/845;top:40px;left:0}
+.tela.cel{width:250px;aspect-ratio:9/16;border-radius:30px;border:7px solid #111}
+.tela[data-pos="0"]{transform:translate3d(0,0,0) rotate(0);z-index:3}
+.tela[data-pos="1"]{transform:translate3d(36px,-28px,-80px) rotate(3deg);z-index:2;filter:brightness(.92)}
+.tela[data-pos="2"]{transform:translate3d(70px,-56px,-160px) rotate(6deg);z-index:1;filter:brightness(.85)}
+.tela.cel[data-pos="0"]{transform:translate3d(0,0,0)}
+.pilha .rot{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.pilha .rot b{font-size:15px}
+.pilha .rot small{display:block;color:var(--cinza);font-size:13px}
+.pontos{display:flex;gap:6px}
+.pontos button{width:28px;height:6px;border-radius:9px;background:var(--linha);transition:.3s}
+.pontos button.on{background:var(--tinta);width:44px}
 
-.cel{position:absolute;width:210px;height:430px;border-radius:34px;background:#0b0f19;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 6px #121828;padding:14px;overflow:hidden}
-.cel::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#000;z-index:2}
-.cel .tela{height:100%;border-radius:24px;overflow:hidden;position:relative;padding:38px 14px 14px;font-size:11px}
-.cel-1{right:0;top:20px;transform:rotate(4deg);animation:sobe 7s ease-in-out infinite alternate}
-.cel-2{display:none}
-@keyframes sobe{to{translate:0 -14px}}
-
-/* tela pet em dia */
-.t-pet{background:linear-gradient(180deg,#fff7ed,#ffffff)}
-.t-pet .app-top{display:flex;align-items:center;gap:8px;color:#7c2d12;font-weight:700;font-size:13px}
-.ico-pet{width:26px;height:26px;border-radius:8px;background:#f97316;display:grid;place-items:center;color:#fff;font-size:13px}
-.t-pet .card-pet{margin-top:14px;background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 20px rgba(124,45,18,.12);display:flex;gap:9px;align-items:center;color:#431407}
-.t-pet .foto{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fdba74,#c2410c)}
-.t-pet .lemb{margin-top:10px;background:#fff;border-radius:12px;padding:9px 10px;color:#431407;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 14px rgba(124,45,18,.08)}
-.t-pet .ok{white-space:nowrap;background:#16a34a;color:#fff;border-radius:999px;padding:3px 8px;font-size:9.5px;font-weight:700}
-.t-pet .qr{margin-top:12px;height:88px;border-radius:12px;background:repeating-conic-gradient(#431407 0 25%,#fff 0 50%) 0 0/12px 12px;opacity:.9;border:8px solid #fff;box-shadow:0 4px 14px rgba(124,45,18,.1)}
-/* tela comunidade */
-.t-cl{background:radial-gradient(circle at 50% 0%,#3b2a10,#0a0805 60%);color:#f5e6c4}
-.t-cl .app-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;color:var(--ouro)}
-.t-cl .perfis{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
-.t-cl .perfis div{height:78px;border-radius:12px;background:linear-gradient(160deg,#3a2c14,#16110a);border:1px solid rgba(232,194,107,.25);position:relative;overflow:hidden}
-.t-cl .perfis div::after{content:"";position:absolute;inset:0;backdrop-filter:blur(6px);background:radial-gradient(circle at 50% 40%,rgba(232,194,107,.35),transparent 60%)}
-.t-cl .tag{margin-top:10px;font-size:9.5px;border:1px solid rgba(232,194,107,.35);border-radius:999px;padding:4px 8px;display:inline-block;color:var(--ouro)}
-
-/* faixa de tecnologias */
-.faixa{border-block:1px solid var(--linha);background:rgba(255,255,255,.015);overflow:hidden;padding:18px 0}
-.rolo{display:flex;gap:54px;width:max-content;animation:rola 32s linear infinite;font-family:var(--mono);font-size:14px;color:var(--fraco)}
-.rolo span::before{content:"◆";color:var(--teal);margin-right:12px;font-size:10px;vertical-align:2px}
-@keyframes rola{to{transform:translateX(-50%)}}
+/* faixa de clientes/no ar */
+.noar{border-block:1px solid var(--linha);margin-top:30px}
+.noar .wrap{display:flex;align-items:center;gap:40px;height:86px;overflow-x:auto;scrollbar-width:none}
+.noar .wrap::-webkit-scrollbar{display:none}
+.noar span{font-size:13px;color:var(--cinza);white-space:nowrap}
+.noar a{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap;opacity:.75;transition:opacity .2s}
+.noar a:hover{opacity:1}
+.noar a img{width:30px;height:30px;border-radius:8px;object-fit:cover}
 
 /* seções */
-section{padding:110px 0}
-.rotulo{font-family:var(--mono);font-size:12.5px;color:var(--ciano);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-h2{font-family:var(--titulo);font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.03em;max-width:760px}
-.lead{color:var(--fraco);font-size:17px;max-width:620px;margin-top:16px}
+section{padding:120px 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px}
+.num{font-size:14px;color:var(--cinza);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.num::before{content:"";width:22px;height:1.5px;background:var(--tinta)}
+h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:760px}
+.cab p{color:var(--cinza);max-width:360px;font-size:16px}
 
-.servicos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
-.serv{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--linha);border-radius:20px;padding:26px 22px;position:relative;overflow:hidden;transition:.25s}
-.serv:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.35)}
-.serv .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3);margin-bottom:18px}
-.serv .ic svg{width:22px;height:22px;stroke:var(--ciano);fill:none;stroke-width:1.8}
-.serv h3{font-family:var(--titulo);font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
-.serv p{color:var(--fraco);font-size:14.5px}
+/* portfólio em abas */
+.abas{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.abas button{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;border:1.5px solid var(--linha);font-weight:600;font-size:15px;transition:.2s;background:var(--branco)}
+.abas button img{width:28px;height:28px;border-radius:8px;object-fit:cover}
+.abas button[aria-selected="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.palco{background:var(--branco);border-radius:32px;border:1px solid var(--linha);overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;min-height:600px}
+.palco .txt{padding:52px 48px;display:flex;flex-direction:column}
+.palco .tipo{font-size:13px;font-weight:600;color:var(--verde);background:var(--verde-claro);border-radius:999px;padding:5px 12px;align-self:flex-start;margin-bottom:22px}
+.palco h3{font-size:44px;letter-spacing:-.04em;line-height:1;font-weight:600;margin-bottom:16px}
+.palco .desc{color:var(--cinza);font-size:17px}
+.palco ul{list-style:none;margin:28px 0;display:grid;gap:12px}
+.palco li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.palco li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--marca);font-size:12px;font-weight:700;margin-top:1px}
+.palco .rodape{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.stack span{font-size:12.5px;color:var(--cinza);border:1px solid var(--linha);border-radius:8px;padding:3px 9px}
+.palco .vis{position:relative;background:var(--papel2);display:grid;place-items:center;padding:40px;overflow:hidden}
+.vis .navegador{width:100%;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.4);background:#fff}
+.vis .navegador .barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--linha)}
+.vis .navegador .barra i{width:10px;height:10px;border-radius:50%;background:var(--linha)}
+.vis .navegador .barra span{margin:0 auto;font-size:12px;color:var(--cinza);background:var(--papel);border-radius:6px;padding:3px 40px}
+.vis .carrossel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:6px 4px 14px;scrollbar-width:thin;cursor:grab}
+.vis .carrossel img{flex:none;width:230px;border-radius:22px;scroll-snap-align:center;box-shadow:0 24px 40px -20px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none}
+.vis .arraste{position:absolute;bottom:14px;font-size:12.5px;color:var(--cinza)}
+.vis .moldura-cel{width:300px;border-radius:38px;border:9px solid #111;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);aspect-ratio:9/17;background:#0c0a08}
+.vis .moldura-cel img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.troca-anim{animation:surgir .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes surgir{from{opacity:0;transform:translateY(16px)}}
 
-/* portfólio */
-.cases{display:grid;gap:22px;margin-top:54px}
-.case{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--linha);border-radius:26px;overflow:hidden;background:var(--card)}
-.case .info{padding:44px 42px;display:flex;flex-direction:column;justify-content:center}
-.case .tipo{font-family:var(--mono);font-size:12px;color:var(--fraco);margin-bottom:12px}
-.case h3{font-family:var(--titulo);font-size:32px;letter-spacing:-.025em;line-height:1.1;margin-bottom:12px}
-.case p{color:var(--fraco);font-size:15.5px}
-.case ul{list-style:none;margin:20px 0 26px;display:flex;flex-wrap:wrap;gap:8px}
-.case li{font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--linha)}
-.case .vitrine{position:relative;min-height:380px;display:grid;place-items:center;overflow:hidden}
-.case .link{font-weight:600;font-size:14.5px;display:inline-flex;gap:8px;align-items:center}
-.case .link:hover{gap:12px}
-.v-eclub{background:radial-gradient(circle at 70% 30%,#7c3aed55,transparent 55%),radial-gradient(circle at 20% 80%,#db277755,transparent 50%),#0b0613}
-.v-cl{background:radial-gradient(circle at 50% 30%,#a1620755,transparent 60%),#0a0805}
-.v-pet{background:radial-gradient(circle at 30% 30%,#fb923c55,transparent 55%),radial-gradient(circle at 80% 80%,#14b8a644,transparent 50%),#0d0a08}
+/* serviços em lista */
+.servicos{border-top:1px solid var(--tinta)}
+.serv{border-bottom:1px solid var(--linha)}
+.serv summary{list-style:none;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:30px 0;cursor:pointer}
+.serv summary::-webkit-details-marker{display:none}
+.serv .n{font-size:14px;color:var(--cinza)}
+.serv h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;font-weight:600;transition:transform .3s}
+.serv summary:hover h3{transform:translateX(10px)}
+.serv .mais{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--linha);display:grid;place-items:center;font-size:20px;transition:.3s}
+.serv[open] .mais{transform:rotate(45deg);background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.serv .corpo{display:grid;grid-template-columns:70px 1fr 1fr;gap:20px;padding:0 0 34px}
+.serv .corpo p{grid-column:2;color:var(--cinza)}
+.serv .corpo .tags{grid-column:3;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.serv .corpo .tags span{font-size:13.5px;background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:6px 12px}
 
-/* janela de navegador (E-Club) */
-.janela{width:86%;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.55);background:#100818;transform:perspective(1200px) rotateY(-10deg) rotateX(4deg)}
-.janela .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1a1024}
-.janela .bar i{width:9px;height:9px;border-radius:50%;background:#3b2a4d}
-.janela .bar span{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:#a78bfa;background:#0e0716;border-radius:6px;padding:3px 10px}
-.janela .corpo{padding:22px;color:#f3e8ff}
-.janela .ev{font-family:var(--titulo);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.05;background:linear-gradient(90deg,#f0abfc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.janela .linha{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.janela .linha div{border-radius:10px;padding:10px;font-size:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-.janela .linha b{display:block;font-size:15px;color:#fff}
-.janela .pix{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:10px;padding:11px 14px;font-size:12px;font-weight:600}
+/* orçamento interativo */
+.orc{background:var(--tinta);color:#fff;border-radius:36px;padding:70px 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px}
+.orc h2{color:#fff}
+.orc .num{color:#a9aea9}.orc .num::before{background:#fff}
+.etapa{margin-top:36px}
+.etapa h4{font-size:14px;font-weight:500;color:#a9aea9;margin-bottom:14px}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.opcoes button{padding:12px 18px;border-radius:14px;border:1.5px solid #34383a;font-size:15px;font-weight:500;transition:.2s;text-align:left}
+.opcoes button:hover{border-color:#6b706c}
+.opcoes button[aria-pressed="true"]{background:var(--marca);border-color:var(--marca);color:var(--tinta)}
+.opcoes.grande button{display:flex;flex-direction:column;gap:2px;min-width:150px;padding:16px 18px}
+.opcoes.grande small{font-size:12.5px;opacity:.7;font-weight:400}
+.orc input,.orc textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid #34383a;color:#fff;font:inherit;font-size:17px;padding:12px 0;outline:none;transition:border-color .2s;resize:none}
+.orc input:focus,.orc textarea:focus{border-color:var(--marca)}
+.orc input::placeholder,.orc textarea::placeholder{color:#6b706c}
+.resumo{background:#1b1e1d;border-radius:24px;padding:30px;align-self:start;position:sticky;top:100px;border:1px solid #2a2e2c}
+.resumo h4{font-size:14px;color:#a9aea9;font-weight:500;margin-bottom:18px}
+.resumo .linha{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2a2e2c;font-size:15px}
+.resumo .linha span:first-child{color:#a9aea9}
+.resumo .linha span:last-child{text-align:right;font-weight:500}
+.resumo .vazio{color:#6b706c;font-style:italic}
+.resumo .btn{width:100%;justify-content:center;margin-top:24px;background:var(--marca);color:var(--tinta)}
+.resumo .btn:disabled{opacity:.4;cursor:not-allowed}
+.resumo .nota{font-size:13px;color:#6b706c;margin-top:12px;text-align:center}
 
-/* processo */
-.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px;counter-reset:p}
-.passo{padding:26px 22px;border-radius:20px;border:1px solid var(--linha);position:relative}
-.passo::before{counter-increment:p;content:"0" counter(p);font-family:var(--mono);font-size:13px;color:var(--ciano)}
-.passo h4{font-family:var(--titulo);font-size:18px;margin:10px 0 6px}
-.passo p{color:var(--fraco);font-size:14px}
+/* perguntas */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:19px;font-weight:600;letter-spacing:-.02em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--cinza);padding:0 0 24px;max-width:620px}
 
-/* chamada final */
-.cta{border-radius:30px;padding:70px 50px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(34,211,238,.25);background:radial-gradient(circle at 20% 0%,rgba(20,184,166,.35),transparent 55%),radial-gradient(circle at 90% 100%,rgba(139,92,246,.35),transparent 50%),var(--bg2)}
-.cta h2{margin:0 auto}
-.cta p{color:var(--fraco);margin:16px auto 30px;max-width:560px}
-.cta .acoes{justify-content:center}
+/* final */
+.final{text-align:center;padding:140px 0 120px}
+.final h2{margin:0 auto 34px;max-width:900px;font-size:clamp(42px,6vw,84px)}
+footer{border-top:1px solid var(--linha);padding:36px 0 44px;font-size:14px;color:var(--cinza)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+footer nav{margin-left:auto;display:flex;gap:20px}
+footer a:hover{color:var(--tinta)}
+.zap{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.4);transition:transform .2s}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:30px;height:30px;fill:#fff}
 
-footer{border-top:1px solid var(--linha);padding:34px 0 40px;color:var(--fraco);font-size:13.5px}
-footer .linha{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-footer .linha nav{margin-left:auto;display:flex;gap:18px}
-footer a:hover{color:var(--texto)}
-
-/* aparecer ao rolar */
-.surge{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+/* aparecer */
+.surge{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .surge.ver{opacity:1;transform:none}
 
-@media (max-width:980px){
-  .hero{grid-template-columns:1fr;padding:56px 0 40px}
-  .palco{height:470px;margin-top:10px}
-  .servicos,.passos{grid-template-columns:1fr 1fr}
-  .case{grid-template-columns:1fr}
-  .case .vitrine{min-height:320px;order:-1}
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:30px}
+  .pilha{height:440px}
+  .palco{grid-template-columns:1fr}
+  .palco .vis{order:-1;min-height:380px}
+  .orc{grid-template-columns:1fr;padding:50px 30px}
+  .resumo{position:static}
+  .faq{grid-template-columns:1fr;gap:20px}
+  .cab{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
-  .wrap{padding:0 18px}
-  nav.menu,.topo .btn-vidro{display:none}
-  .topo .btn-luz{margin-left:auto;padding:9px 15px;font-size:13.5px}
-  .hero p.sub{font-size:16.5px}
-  .numeros{gap:22px}
-  .numeros b{font-size:24px}
-  .palco{height:440px}
-  .codigo{width:100%;top:0}
-  .codigo pre{font-size:11px}
-  .cel-1{right:4px;top:150px;width:180px;height:360px}
-  .cel-2{display:none}
-  section{padding:76px 0}
-  .servicos,.passos{grid-template-columns:1fr}
-  .case .info{padding:30px 24px}
-  .case h3{font-size:26px}
-  .cta{padding:50px 22px}
-  footer .linha nav{margin-left:0}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .menu,.topo .area{display:none}
+  .topo .btn{margin-left:auto;padding:10px 16px;font-size:14px}
+  .topo .btn .seta{display:none}
+  .hero{padding-top:30px}
+  .hero .sub{font-size:17px}
+  .pilha{height:330px}
+  .tela.cel{width:150px;border-width:5px;border-radius:20px}
+  section{padding:80px 0}
+  .palco{border-radius:24px}
+  .palco .txt{padding:32px 24px}
+  .palco h3{font-size:34px}
+  .vis .moldura-cel{width:220px}
+  .vis .carrossel img{width:190px}
+  .serv summary{grid-template-columns:40px 1fr auto}
+  .serv .corpo{grid-template-columns:1fr;padding-left:0}
+  .serv .corpo p,.serv .corpo .tags{grid-column:1}
+  .orc{border-radius:26px;padding:40px 22px}
+  .opcoes.grande button{min-width:calc(50% - 5px)}
+  footer nav{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.surge{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="fundo" aria-hidden="true"><div class="grade"></div><div class="bola b1"></div><div class="bola b2"></div><div class="bola b3"></div></div>
+<div class="progresso" id="progresso"></div>
 
-<header>
+<header id="topo">
   <div class="wrap topo">
-    <a href="#" class="marca" aria-label="Clic Redes">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e1320"/><path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round"/><circle cx="47" cy="25" r="3.6" fill="#22d3ee"/><circle cx="51" cy="32" r="3.6" fill="#8b5cf6"/><circle cx="47" cy="39" r="3.6" fill="#14b8a6"/></svg>
-      Clic Redes
-    </a>
-    <nav class="menu"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
-    <a href="entrar.html" class="btn btn-vidro">Área do cliente</a>
-    <a href="#contato" class="btn btn-luz">Pedir orçamento</a>
+    <a href="#" class="marca"><img src="icone-app.png" alt="">Clic Redes</a>
+    <nav class="menu"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#perguntas">Dúvidas</a></nav>
+    <a href="entrar.html" class="area">Área do cliente</a>
+    <a href="#orcamento" class="btn btn-tinta">Começar projeto <span class="seta">↗</span></a>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
     <div>
-      <span class="selo"><i></i>2 apps no ar na Google Play</span>
-      <h1>Sites e aplicativos<br>que <span class="grad">vendem sozinhos.</span></h1>
-      <p class="sub">Do site da sua empresa ao app publicado na Play Store: criamos tecnologia sob medida, com pagamento por PIX, login com Google, painel de gestão e tudo funcionando no celular.</p>
+      <span class="status"><i></i>3 projetos no ar agora · 2 na Google Play</span>
+      <h1>Criamos <span class="troca" id="troca"><span>sites</span></span><br>que as pessoas<br><span class="serif">usam de verdade.</span></h1>
+      <p class="sub">Somos um estúdio de Curitiba que tira ideias do papel: do site da sua empresa ao aplicativo publicado na Play Store, com pagamento, login e painel de gestão.</p>
       <div class="acoes">
-        <a href="#contato" class="btn btn-luz">Quero meu projeto →</a>
-        <a href="#portfolio" class="btn btn-vidro">Ver o que já fizemos</a>
+        <a href="#orcamento" class="btn btn-tinta">Montar meu orçamento <span class="seta">↗</span></a>
+        <a href="#projetos" class="btn btn-linha">Ver projetos reais</a>
       </div>
-      <div class="numeros">
-        <div><b class="grad">2</b><span>apps na Play Store</span></div>
-        <div><b class="grad">24h</b><span>sistemas no ar</span></div>
-        <div><b class="grad">100%</b><span>feito para celular</span></div>
+      <div class="provas">
+        <div><b>Apps publicados</b>Google Play, conta própria</div>
+        <div><b>Do zero ao ar</b>design, código e publicação</div>
+        <div><b>Suporte direto</b>fala com quem fez</div>
       </div>
     </div>
 
-    <div class="palco" aria-hidden="true">
-      <div class="codigo">
-        <div class="barra"><i></i><i></i><i></i><span>seu-projeto.ts</span></div>
-<pre><span class="c">// do zero ao app publicado</span>
-<span class="k">const</span> projeto = <span class="f">criar</span>({
-  site:      <span class="s">"rápido, bonito e no Google"</span>,
-  app:       <span class="s">"Android · Play Store"</span>,
-  pagamento: <span class="s">"PIX · cartão · assinatura"</span>,
-  login:     <span class="s">"Google · digital · código"</span>,
-  painel:    <span class="k">true</span>,
-});
-
-<span class="k">await</span> projeto.<span class="f">publicar</span>(); <span class="c">// ✓ no ar</span>
-<span class="k">await</span> projeto.<span class="f">vender</span>(<span class="n">24</span> * <span class="n">7</span>);<span class="cursor"></span></pre>
+    <div class="pilha" id="pilha" aria-label="Projetos no ar">
+      <div class="tela pc" data-i="0" data-pos="0"><img src="img/eclub-site.jpg" alt="Site da E-Club"></div>
+      <div class="tela cel" data-i="1" data-pos="1" style="right:30px;top:0"><img src="img/pet-2.jpg" alt="App Pet em Dia"></div>
+      <div class="tela pc" data-i="2" data-pos="2"><img src="img/comunidade-app.jpg" alt="App Comunidade Liberal" style="object-position:center"></div>
+      <div class="rot">
+        <div id="rotulo"><b>E-Club Curitiba</b><small>Site + lista + portaria</small></div>
+        <div class="pontos" id="pontos"><button class="on" aria-label="E-Club"></button><button aria-label="Pet em Dia"></button><button aria-label="Comunidade Liberal"></button></div>
       </div>
-      <div class="cel cel-2"><div class="tela t-cl">
-        <div class="app-top">◆ Comunidade Liberal</div>
-        <div class="perfis"><div></div><div></div><div></div><div></div></div>
-        <span class="tag">🔒 Só por convite · +18</span>
-      </div></div>
-      <div class="cel cel-1"><div class="tela t-pet">
-        <div class="app-top"><span class="ico-pet">🐾</span>Pet em Dia</div>
-        <div class="card-pet"><span class="foto"></span><div><b>Thor</b><br><small>Vacina V10 em 3 dias</small></div></div>
-        <div class="lemb"><span>💊 Vermífugo</span><span class="ok">Já cuidei 🐾</span></div>
-        <div class="lemb"><span>🥣 Ração acaba sexta</span><span class="ok" style="background:#f97316">Lembrar</span></div>
-        <div class="qr"></div>
-      </div></div>
     </div>
   </div>
 
-  <div class="faixa" aria-label="Tecnologias">
-    <div class="rolo">
-      <span>Flutter</span><span>Android · Google Play</span><span>Supabase</span><span>PWA instalável</span><span>PIX · Mercado Pago</span><span>Login com Google</span><span>Biometria</span><span>QR Code</span><span>Notificações push</span><span>SEO</span><span>Mapas</span><span>Painel admin</span>
-      <span>Flutter</span><span>Android · Google Play</span><span>Supabase</span><span>PWA instalável</span><span>PIX · Mercado Pago</span><span>Login com Google</span><span>Biometria</span><span>QR Code</span><span>Notificações push</span><span>SEO</span><span>Mapas</span><span>Painel admin</span>
-    </div>
-  </div>
-
-  <section id="servicos">
+  <div class="noar">
     <div class="wrap">
-      <div class="rotulo surge">// o que fazemos</div>
-      <h2 class="surge">Tudo o que o seu negócio precisa para estar <span class="grad">no celular do cliente.</span></h2>
-      <div class="servicos">
-        <div class="serv surge"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><h3>Sites</h3><p>Sites rápidos, bonitos e prontos para o Google, com WhatsApp, agenda e formulários.</p></div>
-        <div class="serv surge"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Aplicativos</h3><p>Apps Android publicados na Play Store, com login, notificações e assinatura.</p></div>
-        <div class="serv surge"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-7"/></svg></div><h3>Sistemas e painéis</h3><p>Lista, portaria, reservas, cadastro de clientes e relatórios em tempo real.</p></div>
-        <div class="serv surge"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Pagamentos</h3><p>PIX, cartão e planos de assinatura direto no site ou no app.</p></div>
+      <span>No ar agora →</span>
+      <a href="https://eclub.curitiba.br" target="_blank" rel="noopener"><img src="img/eclub-site.jpg" alt="" style="object-position:18% 2%">eclub.curitiba.br</a>
+      <a href="https://comunidadeliberal.com.br" target="_blank" rel="noopener"><img src="img/comunidade-logo.png" alt="" style="background:#1a140c;object-fit:contain">Comunidade Liberal</a>
+      <a href="https://play.google.com/store/apps/details?id=br.com.petemdia.pet_em_dia" target="_blank" rel="noopener"><img src="img/pet-icone.png" alt="">Pet em Dia</a>
+      <a href="https://play.google.com/store/apps/developer?id=Clic+Redes" target="_blank" rel="noopener">▶ Clic Redes na Google Play</a>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="cab surge">
+        <div><div class="num">01 · Projetos</div><h2>Nada de exemplo. <span class="serif">Tudo isso está no ar.</span></h2></div>
+        <p>Clique em cada projeto para ver as telas reais, do jeito que os clientes usam hoje.</p>
+      </div>
+
+      <div class="abas" role="tablist">
+        <button role="tab" aria-selected="true" data-p="eclub"><img src="img/eclub-site.jpg" alt="" style="object-position:18% 2%">E-Club</button>
+        <button role="tab" aria-selected="false" data-p="pet"><img src="img/pet-icone.png" alt="">Pet em Dia</button>
+        <button role="tab" aria-selected="false" data-p="cl"><img src="img/comunidade-logo.png" alt="" style="background:#1a140c;object-fit:contain">Comunidade Liberal</button>
+      </div>
+      <div class="palco surge" id="palco"></div>
+    </div>
+  </section>
+
+  <section id="servicos" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cab surge">
+        <div><div class="num">02 · Serviços</div><h2>O que a gente <span class="serif">faz por você.</span></h2></div>
+        <p>Você não precisa entender de tecnologia. Conta o que quer e a gente cuida do resto.</p>
+      </div>
+      <div class="servicos surge">
+        <details class="serv" open><summary><span class="n">01</span><h3>Sites que vendem</h3><span class="mais">+</span></summary>
+          <div class="corpo"><p>Site rápido, bonito no celular e pronto para aparecer no Google. Com WhatsApp, agenda, formulários e área de clientes.</p><div class="tags"><span>Institucional</span><span>Landing page</span><span>Agenda de eventos</span><span>SEO</span></div></div></details>
+        <details class="serv"><summary><span class="n">02</span><h3>Aplicativos Android</h3><span class="mais">+</span></summary>
+          <div class="corpo"><p>App de verdade, publicado na Google Play com o nome da sua marca. Login com Google ou digital, notificações e assinatura dentro da loja.</p><div class="tags"><span>Flutter</span><span>Google Play</span><span>Assinaturas</span><span>Notificações</span></div></div></details>
+        <details class="serv"><summary><span class="n">03</span><h3>Sistemas e painéis</h3><span class="mais">+</span></summary>
+          <div class="corpo"><p>Lista de convidados, portaria com QR Code, reservas, cadastro de clientes e relatórios. Tudo em tempo real, no computador e no celular.</p><div class="tags"><span>Portaria QR</span><span>Reservas</span><span>Painel admin</span><span>Relatórios</span></div></div></details>
+        <details class="serv"><summary><span class="n">04</span><h3>Pagamentos online</h3><span class="mais">+</span></summary>
+          <div class="corpo"><p>Venda de ingressos, camarotes, planos e mensalidades com PIX, cartão ou pela própria Play Store, com aviso automático quando o pagamento cai.</p><div class="tags"><span>PIX</span><span>Mercado Pago</span><span>Cartão</span><span>Planos</span></div></div></details>
       </div>
     </div>
   </section>
 
-  <section id="portfolio" style="padding-top:20px">
+  <section id="orcamento" style="padding-top:20px">
     <div class="wrap">
-      <div class="rotulo surge">// portfólio</div>
-      <h2 class="surge">Projetos reais, <span class="grad">no ar e faturando.</span></h2>
-      <p class="lead surge">Cada projeto abaixo foi desenhado, programado e publicado pela Clic Redes.</p>
-
-      <div class="cases">
-        <article class="case surge">
-          <div class="info">
-            <div class="tipo">SITE + SISTEMA · CASA NOTURNA</div>
-            <h3>E-Club Curitiba</h3>
-            <p>Site da casa com lista de nomes, venda de ingressos e camarotes por PIX e portaria que lê QR Code no celular, funcionando até sem internet.</p>
-            <ul><li>Lista online</li><li>PIX automático</li><li>Portaria por QR</li><li>Painel de vendas</li></ul>
-            <a class="link grad" href="https://eclub.curitiba.br" target="_blank" rel="noopener">Visitar eclub.curitiba.br →</a>
-          </div>
-          <div class="vitrine v-eclub">
-            <div class="janela">
-              <div class="bar"><i></i><i></i><i></i><span>eclub.curitiba.br/listas</span></div>
-              <div class="corpo">
-                <div class="ev">Sábado na E-Club</div>
-                <div class="linha"><div>Lista<b>Grátis</b></div><div>Ingresso<b>PIX</b></div><div>Camarote<b>VIP</b></div></div>
-                <div class="pix"><span>✓ Nome confirmado na lista</span><span>QR ▣</span></div>
-              </div>
+      <div class="orc surge">
+        <div>
+          <div class="num">03 · Orçamento</div>
+          <h2>Monte seu projeto <span class="serif">em 1 minuto.</span></h2>
+          <div class="etapa">
+            <h4>1. O que você precisa?</h4>
+            <div class="opcoes grande" id="tipo">
+              <button aria-pressed="false" data-v="Site">Site<small>empresa, evento, portfólio</small></button>
+              <button aria-pressed="false" data-v="App Android">App Android<small>publicado na Play Store</small></button>
+              <button aria-pressed="false" data-v="Sistema">Sistema<small>lista, reservas, painel</small></button>
+              <button aria-pressed="false" data-v="Ainda não sei">Ainda não sei<small>me ajuda a decidir</small></button>
             </div>
           </div>
-        </article>
-
-        <article class="case surge">
-          <div class="info">
-            <div class="tipo">APP ANDROID · COMUNIDADE FECHADA +18</div>
-            <h3>Comunidade Liberal</h3>
-            <p>Rede social privada, só por convite, com perfis verificados, álbuns privados com liberação, eventos, check-in no mapa e bloqueio de print. Publicada na Google Play.</p>
-            <ul><li>Só por convite</li><li>Álbuns privados</li><li>Check-in no mapa</li><li>Bloqueio de print</li></ul>
-            <a class="link grad" href="https://comunidadeliberal.com.br" target="_blank" rel="noopener">Conhecer a Comunidade →</a>
+          <div class="etapa">
+            <h4>2. O que não pode faltar? <span style="opacity:.6">(pode marcar vários)</span></h4>
+            <div class="opcoes" id="func">
+              <button aria-pressed="false">Pagamento PIX</button><button aria-pressed="false">Login de clientes</button><button aria-pressed="false">Painel de gestão</button><button aria-pressed="false">Agendamento</button><button aria-pressed="false">Notificações</button><button aria-pressed="false">Área de membros</button><button aria-pressed="false">Loja / catálogo</button><button aria-pressed="false">QR Code</button>
+            </div>
           </div>
-          <div class="vitrine v-cl">
-            <div class="cel" style="position:relative;transform:rotate(-4deg)"><div class="tela t-cl">
-              <div class="app-top">◆ Comunidade Liberal</div>
-              <div class="perfis"><div></div><div></div><div></div><div></div></div>
-              <span class="tag">✓ Perfil verificado</span><br><span class="tag">🔒 Álbum privado · pedir acesso</span>
-            </div></div>
+          <div class="etapa">
+            <h4>3. Conta rapidinho a ideia</h4>
+            <input id="nome" placeholder="Seu nome" autocomplete="name">
+            <textarea id="ideia" rows="2" placeholder="Ex.: quero um app para meus clientes agendarem horário"></textarea>
           </div>
-        </article>
-
-        <article class="case surge">
-          <div class="info">
-            <div class="tipo">APP ANDROID · ASSINATURA</div>
-            <h3>Pet em Dia</h3>
-            <p>“Seu pet em dia, sem papel, sem stress.” Vacinas, lembretes, ração, plaquinha QR de pet perdido e descontos em petshops parceiros. Plano grátis e Plus por assinatura na Play Store.</p>
-            <ul><li>Lembretes</li><li>QR de pet perdido</li><li>Assinatura Plus</li><li>Painel do parceiro</li></ul>
-            <a class="link grad" href="https://play.google.com/store/search?q=Pet%20em%20Dia&c=apps" target="_blank" rel="noopener">Baixar na Google Play →</a>
-          </div>
-          <div class="vitrine v-pet">
-            <div class="cel" style="position:relative;transform:rotate(4deg)"><div class="tela t-pet">
-              <div class="app-top"><span class="ico-pet">🐾</span>Pet em Dia</div>
-              <div class="card-pet"><span class="foto"></span><div><b>Thor</b><br><small>Vacina V10 em 3 dias</small></div></div>
-              <div class="lemb"><span>💊 Vermífugo</span><span class="ok">Já cuidei 🐾</span></div>
-              <div class="lemb"><span>🏷️ 15% no petshop</span><span class="ok" style="background:#f97316">Usar</span></div>
-              <div class="qr"></div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="como" style="padding-top:20px">
-    <div class="wrap">
-      <div class="rotulo surge">// como funciona</div>
-      <h2 class="surge">Da ideia ao app publicado, <span class="grad">sem dor de cabeça.</span></h2>
-      <div class="passos">
-        <div class="passo surge"><h4>Conversa</h4><p>Você conta a ideia pelo WhatsApp e a gente desenha o caminho.</p></div>
-        <div class="passo surge"><h4>Protótipo</h4><p>Você vê as telas antes de qualquer linha de código ir ao ar.</p></div>
-        <div class="passo surge"><h4>Desenvolvimento</h4><p>Entregas por etapas, testando no seu próprio celular.</p></div>
-        <div class="passo surge"><h4>No ar</h4><p>Publicamos no domínio, na Play Store e seguimos dando suporte.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contato" style="padding-top:20px">
-    <div class="wrap">
-      <div class="cta surge">
-        <div class="rotulo">// próximo projeto</div>
-        <h2>Seu app pode ser <span class="grad">o próximo da lista.</span></h2>
-        <p>Conte sua ideia em uma mensagem. Respondemos com um caminho, prazo e valor, sem compromisso.</p>
-        <div class="acoes">
-          <a class="btn btn-luz" href="https://wa.me/5541995906901?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20site%2Fapp%20com%20a%20Clic%20Redes." target="_blank" rel="noopener">Chamar no WhatsApp →</a>
-          <a class="btn btn-vidro" href="#portfolio">Rever o portfólio</a>
         </div>
+        <aside class="resumo" aria-live="polite">
+          <h4>Seu projeto</h4>
+          <div class="linha"><span>Tipo</span><span id="rTipo" class="vazio">escolha ao lado</span></div>
+          <div class="linha"><span>Recursos</span><span id="rFunc" class="vazio">nenhum ainda</span></div>
+          <div class="linha"><span>Nome</span><span id="rNome" class="vazio">—</span></div>
+          <button class="btn" id="enviar" disabled>Enviar pelo WhatsApp <span class="seta" style="background:var(--tinta);color:var(--marca)">↗</span></button>
+          <p class="nota">Resposta com caminho, prazo e valor. Sem compromisso.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" style="padding-top:20px">
+    <div class="wrap faq">
+      <div class="surge"><div class="num">04 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
+      <div class="surge">
+        <details open><summary>Quanto custa um site ou aplicativo?</summary><p>Depende do que o projeto precisa ter. Depois de uma conversa rápida, você recebe uma proposta com valor fechado e o que está incluso, sem surpresa no meio do caminho.</p></details>
+        <details><summary>Vocês publicam o app na Google Play?</summary><p>Sim. Cuidamos de tudo: ícone, textos da loja, política de privacidade, testes e publicação. O Pet em Dia e a Comunidade Liberal foram publicados assim.</p></details>
+        <details><summary>Eu consigo ver antes de ficar pronto?</summary><p>Sempre. Você vê as telas antes de qualquer coisa ir ao ar e acompanha cada etapa testando no seu próprio celular.</p></details>
+        <details><summary>Dá para começar pequeno e crescer depois?</summary><p>Dá, e é o que recomendamos. Começamos pelo essencial, colocamos no ar e vamos adicionando funções conforme o seu negócio pede.</p></details>
+        <details><summary>E depois que estiver no ar?</summary><p>Você continua falando direto com quem fez o projeto, para ajustes, novidades e qualquer dúvida.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap surge">
+      <h2>Bora tirar sua ideia <span class="serif">do papel?</span></h2>
+      <div class="acoes" style="justify-content:center">
+        <a href="#orcamento" class="btn btn-tinta">Montar meu orçamento <span class="seta">↗</span></a>
+        <a href="https://wa.me/5541995906901" target="_blank" rel="noopener" class="btn btn-linha">Falar no WhatsApp</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap linha">
-    <span>© 2026 Clic Redes · Sites, apps e sistemas · Curitiba/PR</span>
+  <div class="wrap">
+    <a href="#" class="marca" style="font-size:16px"><img src="icone-app.png" alt="" style="width:26px;height:26px">Clic Redes</a>
+    <span>Sites, aplicativos e sistemas · Curitiba/PR · © 2026</span>
     <nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="entrar.html">Área do cliente</a></nav>
   </div>
 </footer>
 
+<a class="zap" href="https://wa.me/5541995906901" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+
 <script>
-  // Efeito de aparecer ao rolar a página
-  const obs = new IntersectionObserver((itens) => {
-    for (const i of itens) if (i.isIntersecting) { i.target.classList.add("ver"); obs.unobserve(i.target); }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".surge").forEach((el) => obs.observe(el));
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+// Topo e barra de progresso
+addEventListener("scroll", () => {
+  $("#topo").classList.toggle("rolou", scrollY > 10);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $("#progresso").style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+}, { passive: true });
+
+// Palavra que troca no título
+const palavras = ["sites", "aplicativos", "sistemas", "lojas"];
+let pi = 0;
+setInterval(() => {
+  pi = (pi + 1) % palavras.length;
+  $("#troca").innerHTML = `<span>${palavras[pi]}</span>`;
+}, 2400);
+
+// Pilha de telas reais (clique ou passa sozinho)
+const telas = $$("#pilha .tela");
+const rotulos = [["E-Club Curitiba", "Site + lista + portaria"], ["Pet em Dia", "App Android na Google Play"], ["Comunidade Liberal", "App Android · comunidade fechada"]];
+let atual = 0, timer;
+function mostrar(i) {
+  atual = i;
+  telas.forEach((t, k) => t.dataset.pos = (k - i + telas.length) % telas.length);
+  $$("#pontos button").forEach((b, k) => b.classList.toggle("on", k === i));
+  $("#rotulo").innerHTML = `<b>${rotulos[i][0]}</b><small>${rotulos[i][1]}</small>`;
+  clearInterval(timer); timer = setInterval(() => mostrar((atual + 1) % telas.length), 4200);
+}
+telas.forEach((t, k) => t.addEventListener("click", () => k === atual ? location.hash = "#projetos" : mostrar(k)));
+$$("#pontos button").forEach((b, k) => b.addEventListener("click", () => mostrar(k)));
+mostrar(0);
+
+// Portfólio em abas
+const projetos = {
+  eclub: {
+    tipo: "Site + sistema · Casa noturna",
+    nome: "E-Club Curitiba",
+    desc: "Site da casa, lista de nomes online, venda de ingressos e camarotes por PIX e portaria que confere a entrada pelo QR Code no celular.",
+    itens: ["Cliente coloca o nome na lista em segundos", "Pagamento por PIX com confirmação automática", "Portaria lê o QR e funciona até sem internet", "Painel com vendas e lista da noite em tempo real"],
+    stack: ["Site", "Supabase", "PIX · Mercado Pago", "QR Code"],
+    link: ["https://eclub.curitiba.br", "Visitar o site"],
+    vis: `<div class="navegador"><div class="barra"><i></i><i></i><i></i><span>eclub.curitiba.br</span></div><img src="img/eclub-site.jpg" alt="Site da E-Club"></div>`
+  },
+  pet: {
+    tipo: "App Android · Assinatura",
+    nome: "Pet em Dia",
+    desc: "Carteirinha de vacina no celular, lembretes de remédio e ração, plaquinha QR para pet perdido e descontos em petshops e veterinários parceiros.",
+    itens: ["Publicado na Google Play", "Login com Google e digital", "Plano grátis e Plus por assinatura na loja", "Painel para petshops e veterinários parceiros"],
+    stack: ["Flutter", "Supabase", "Google Play", "Mapas"],
+    link: ["https://play.google.com/store/apps/details?id=br.com.petemdia.pet_em_dia", "Ver na Google Play"],
+    vis: `<div class="carrossel" id="carrossel"><img src="img/pet-1.jpg" alt="Descontos perto de você"><img src="img/pet-2.jpg" alt="Plaquinha QR"><img src="img/pet-3.jpg" alt="Carteirinha de vacina"></div><span class="arraste">← arraste para ver mais telas →</span>`
+  },
+  cl: {
+    tipo: "App Android · Comunidade fechada +18",
+    nome: "Comunidade Liberal",
+    desc: "Rede social privada, só por convite, com perfis verificados, álbuns privados com liberação, eventos e check-in no mapa.",
+    itens: ["Publicado na Google Play", "Entrada só por convite e perfis verificados", "Álbuns privados com pedido de acesso", "Bloqueio de print e gravação de tela"],
+    stack: ["Flutter", "Supabase", "Google Play", "Mapas"],
+    link: ["https://comunidadeliberal.com.br", "Conhecer a Comunidade"],
+    vis: `<div class="moldura-cel"><img src="img/comunidade-app.jpg" alt="Tela de entrada da Comunidade Liberal"></div>`
+  }
+};
+function abrir(id) {
+  const p = projetos[id];
+  $$(".abas button").forEach((b) => b.setAttribute("aria-selected", b.dataset.p === id));
+  $("#palco").innerHTML = `
+    <div class="txt troca-anim">
+      <span class="tipo">${p.tipo}</span>
+      <h3>${p.nome}</h3>
+      <p class="desc">${p.desc}</p>
+      <ul>${p.itens.map((i) => `<li>${i}</li>`).join("")}</ul>
+      <div class="stack">${p.stack.map((s) => `<span>${s}</span>`).join("")}</div>
+      <div class="rodape"><a class="btn btn-tinta" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} <span class="seta">↗</span></a></div>
+    </div>
+    <div class="vis troca-anim">${p.vis}</div>`;
+  const c = $("#carrossel");
+  if (c) { // arrastar com o mouse
+    let x0, s0, arr = false;
+    c.addEventListener("pointerdown", (e) => { arr = true; x0 = e.clientX; s0 = c.scrollLeft; c.style.scrollSnapType = "none"; });
+    addEventListener("pointerup", () => { arr = false; c.style.scrollSnapType = ""; });
+    c.addEventListener("pointermove", (e) => { if (arr) c.scrollLeft = s0 - (e.clientX - x0); });
+  }
+}
+$$(".abas button").forEach((b) => b.addEventListener("click", () => abrir(b.dataset.p)));
+abrir("eclub");
+
+// Orçamento interativo
+const escolha = { tipo: null, func: new Set() };
+$$("#tipo button").forEach((b) => b.addEventListener("click", () => {
+  $$("#tipo button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  escolha.tipo = b.dataset.v; resumo();
+}));
+$$("#func button").forEach((b) => b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", on);
+  on ? escolha.func.add(b.textContent) : escolha.func.delete(b.textContent);
+  resumo();
+}));
+["nome", "ideia"].forEach((id) => $("#" + id).addEventListener("input", resumo));
+function campo(el, valor, vazio) { el.textContent = valor || vazio; el.classList.toggle("vazio", !valor); }
+function resumo() {
+  campo($("#rTipo"), escolha.tipo, "escolha ao lado");
+  campo($("#rFunc"), [...escolha.func].join(", "), "nenhum ainda");
+  campo($("#rNome"), $("#nome").value.trim(), "—");
+  $("#enviar").disabled = !escolha.tipo;
+}
+$("#enviar").addEventListener("click", () => {
+  const nome = $("#nome").value.trim(), ideia = $("#ideia").value.trim();
+  const msg = [`Olá! Vim pelo site da Clic Redes${nome ? ", sou " + nome : ""}.`, `Quero: ${escolha.tipo}.`,
+    escolha.func.size ? `Precisa ter: ${[...escolha.func].join(", ")}.` : "", ideia ? `Ideia: ${ideia}` : ""].filter(Boolean).join("\n");
+  window.open("https://wa.me/5541995906901?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+// Aparecer ao rolar
+const obs = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add("ver"); obs.unobserve(i.target); } }), { threshold: .12 });
+$$(".surge").forEach((el) => obs.observe(el));
 </script>
 </body>
 </html>
