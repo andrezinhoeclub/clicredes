@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("m-enter")</script>
 <style>
 :root{
   --papel:#f4f2ee; --papel2:#ebe8e2; --branco:#fff; --tinta:#111312; --cinza:#5f645f; --linha:#dcd8d0;
@@ -45,13 +46,15 @@ header.rolou{background:rgba(244,242,238,.85);backdrop-filter:blur(14px);-webkit
 .menu a{position:relative}
 .menu a::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:0;background:var(--tinta);transition:width .25s}
 .menu a:hover{color:var(--tinta)}.menu a:hover::after{width:100%}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;font-size:15px;padding:13px 22px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;font-size:15px;padding:13px 22px;transition:transform .12s cubic-bezier(.2,.8,.2,1),background .15s,box-shadow .15s,color .15s;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px);transition-duration:.15s}}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
 .btn-tinta{background:var(--tinta);color:#fff}
 .btn-tinta:hover{background:#000;box-shadow:0 10px 24px rgba(17,19,18,.18)}
 .btn-linha{border:1.5px solid var(--tinta)}
 .btn-linha:hover{background:var(--tinta);color:#fff}
 .btn .seta{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:var(--tinta);font-size:13px;transition:transform .25s}
-.btn:hover .seta{transform:rotate(-45deg)}
+.btn:hover .seta{transform:translate(2px,-2px)}
 .topo .area{font-size:15px;color:var(--cinza)}
 .topo .area:hover{color:var(--tinta)}
 
@@ -107,6 +110,8 @@ h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.04em;font-
 .abas{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
 .abas button{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;border:1.5px solid var(--linha);font-weight:600;font-size:15px;transition:.2s;background:var(--branco)}
 .abas button img{width:28px;height:28px;border-radius:8px;object-fit:cover}
+@media (hover:hover) and (pointer:fine){.abas button:hover{transform:translateY(-2px);border-color:#bdb8ae}.noar a:hover img{transform:scale(1.06)}}
+.noar a img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .abas button[aria-selected="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff}
 .palco{background:var(--branco);border-radius:32px;border:1px solid var(--linha);overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;min-height:600px}
 .palco .txt{padding:52px 48px;display:flex;flex-direction:column}
@@ -128,7 +133,9 @@ h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.04em;font-
 .vis .carrossel .moldura-cel{width:230px}
 .vis .arraste{position:absolute;bottom:14px;font-size:12.5px;color:var(--cinza)}
 .moldura-cel{position:relative;flex:none;width:270px;border-radius:40px;border:9px solid #111;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);aspect-ratio:9/19.5;background:#111;scroll-snap-align:center}
-.moldura-cel img{width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
+.moldura-cel img{width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){.moldura-cel:hover img,.tela[data-pos="0"]:hover img{transform:scale(1.03)}}
+.tela img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .troca-anim{animation:surgir .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes surgir{from{opacity:0;transform:translateY(16px)}}
 
@@ -187,14 +194,28 @@ h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.04em;font-
 footer{border-top:1px solid var(--linha);padding:36px 0 44px;font-size:14px;color:var(--cinza)}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 footer nav{margin-left:auto;display:flex;gap:20px}
-footer a:hover{color:var(--tinta)}
+footer nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .15s,color .15s;padding-bottom:2px}
+footer nav a:hover{color:var(--tinta);background-size:100% 1px}
 .zap{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.4);transition:transform .2s}
 .zap:hover{transform:scale(1.08)}
 .zap svg{width:30px;height:30px;fill:#fff}
 
 /* aparecer */
-.surge{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-.surge.ver{opacity:1;transform:none}
+/* entrada da abertura (uma vez, ao carregar) */
+.m-enter h1 .ln>span{display:inline-block;transform:translateY(105%)}
+.m-enter .hero .ent{opacity:0;transform:translateY(12px)}
+.m-enter .pilha{opacity:0;transform:scale(.98)}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.hero .ent{transition:opacity .52s cubic-bezier(.22,1,.36,1),transform .52s cubic-bezier(.22,1,.36,1)}
+.pilha{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+/* momento: frase que acende ao rolar */
+.momento{height:220vh;position:relative}
+.momento .fixo{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.momento p{font-size:clamp(40px,6.2vw,92px);line-height:1.04;letter-spacing:-.045em;font-weight:600;max-width:1050px;text-align:center}
+.momento p span{color:#cfcac1;transition:color .25s}
+.momento p span.on{color:var(--tinta)}
+.momento p span.serif.on{color:var(--verde)}
 
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;gap:30px}
@@ -231,7 +252,7 @@ footer a:hover{color:var(--tinta)}
   .opcoes.grande button{min-width:calc(50% - 5px)}
   footer nav{margin-left:0}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.surge{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.m-enter h1 .ln>span,.m-enter .hero .ent,.m-enter .pilha{opacity:1;transform:none}.momento p span{color:var(--tinta)}}
 </style>
 </head>
 <body>
@@ -248,14 +269,14 @@ footer a:hover{color:var(--tinta)}
 <main>
   <div class="wrap hero">
     <div>
-      <span class="status"><i></i>3 projetos no ar agora · 2 na Google Play</span>
-      <h1>Criamos <span class="troca" id="troca"><span>sites</span></span><br>que as pessoas<br><span class="serif">usam de verdade.</span></h1>
-      <p class="sub">Somos um estúdio de Curitiba que tira ideias do papel: do site da sua empresa ao aplicativo publicado na Play Store, com pagamento, login e painel de gestão.</p>
-      <div class="acoes">
+      <span class="status ent"><i></i>3 projetos no ar agora · 2 na Google Play</span>
+      <h1><span class="ln"><span>Criamos <span class="troca" id="troca"><span>sites</span></span></span></span><span class="ln"><span>que as pessoas</span></span><span class="ln"><span class="serif">usam de verdade.</span></span></h1>
+      <p class="sub ent">Somos um estúdio de Curitiba que tira ideias do papel: do site da sua empresa ao aplicativo publicado na Play Store, com pagamento, login e painel de gestão.</p>
+      <div class="acoes ent">
         <a href="#orcamento" class="btn btn-tinta">Montar meu orçamento <span class="seta">↗</span></a>
         <a href="#projetos" class="btn btn-linha">Ver projetos reais</a>
       </div>
-      <div class="provas">
+      <div class="provas ent">
         <div><b>Apps publicados</b>Google Play, conta própria</div>
         <div><b>Do zero ao ar</b>design, código e publicação</div>
         <div><b>Suporte direto</b>fala com quem fez</div>
@@ -285,7 +306,7 @@ footer a:hover{color:var(--tinta)}
 
   <section id="projetos">
     <div class="wrap">
-      <div class="cab surge">
+      <div class="cab">
         <div><div class="num">01 · Projetos</div><h2>Nada de exemplo. <span class="serif">Tudo isso está no ar.</span></h2></div>
         <p>Clique em cada projeto para ver as telas reais, do jeito que os clientes usam hoje.</p>
       </div>
@@ -295,17 +316,17 @@ footer a:hover{color:var(--tinta)}
         <button role="tab" aria-selected="false" data-p="pet"><img src="img/pet-icone.png" alt="">Pet em Dia</button>
         <button role="tab" aria-selected="false" data-p="cl"><img src="img/comunidade-logo.png" alt="" style="background:#1a140c;object-fit:contain">Comunidade Liberal</button>
       </div>
-      <div class="palco surge" id="palco"></div>
+      <div class="palco" id="palco"></div>
     </div>
   </section>
 
   <section id="servicos" style="padding-top:20px">
     <div class="wrap">
-      <div class="cab surge">
+      <div class="cab">
         <div><div class="num">02 · Serviços</div><h2>O que a gente <span class="serif">faz por você.</span></h2></div>
         <p>Você não precisa entender de tecnologia. Conta o que quer e a gente cuida do resto.</p>
       </div>
-      <div class="servicos surge">
+      <div class="servicos">
         <details class="serv" open><summary><span class="n">01</span><h3>Sites que vendem</h3><span class="mais">+</span></summary>
           <div class="corpo"><p>Site rápido, bonito no celular e pronto para aparecer no Google. Com WhatsApp, agenda, formulários e área de clientes.</p><div class="tags"><span>Institucional</span><span>Landing page</span><span>Agenda de eventos</span><span>SEO</span></div></div></details>
         <details class="serv"><summary><span class="n">02</span><h3>Aplicativos Android</h3><span class="mais">+</span></summary>
@@ -320,7 +341,7 @@ footer a:hover{color:var(--tinta)}
 
   <section id="orcamento" style="padding-top:20px">
     <div class="wrap">
-      <div class="orc surge">
+      <div class="orc">
         <div>
           <div class="num">03 · Orçamento</div>
           <h2>Monte seu projeto <span class="serif">em 1 minuto.</span></h2>
@@ -359,8 +380,8 @@ footer a:hover{color:var(--tinta)}
 
   <section id="perguntas" style="padding-top:20px">
     <div class="wrap faq">
-      <div class="surge"><div class="num">04 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
-      <div class="surge">
+      <div><div class="num">04 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
+      <div>
         <details open><summary>Quanto custa um site ou aplicativo?</summary><p>Depende do que o projeto precisa ter. Depois de uma conversa rápida, você recebe uma proposta com valor fechado e o que está incluso, sem surpresa no meio do caminho.</p></details>
         <details><summary>Vocês publicam o app na Google Play?</summary><p>Sim. Cuidamos de tudo: ícone, textos da loja, política de privacidade, testes e publicação. O Pet em Dia e a Comunidade Liberal foram publicados assim.</p></details>
         <details><summary>Eu consigo ver antes de ficar pronto?</summary><p>Sempre. Você vê as telas antes de qualquer coisa ir ao ar e acompanha cada etapa testando no seu próprio celular.</p></details>
@@ -370,8 +391,12 @@ footer a:hover{color:var(--tinta)}
     </div>
   </section>
 
+  <div class="momento" id="momento" aria-label="Como trabalhamos">
+    <div class="fixo"><div class="wrap"><p>Ideia no papel. Telas aprovadas por você. App publicado na loja. <span class="serif">Cliente usando.</span></p></div></div>
+  </div>
+
   <section class="final">
-    <div class="wrap surge">
+    <div class="wrap">
       <h2>Bora tirar sua ideia <span class="serif">do papel?</span></h2>
       <div class="acoes" style="justify-content:center">
         <a href="#orcamento" class="btn btn-tinta">Montar meu orçamento <span class="seta">↗</span></a>
@@ -506,9 +531,33 @@ $("#enviar").addEventListener("click", () => {
   window.open("https://wa.me/5541995906901?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 
-// Aparecer ao rolar
-const obs = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add("ver"); obs.unobserve(i.target); } }), { threshold: .12 });
-$$(".surge").forEach((el) => obs.observe(el));
+// Entrada da abertura: título linha a linha, depois texto, botões e celulares
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const html = document.documentElement;
+  $$("h1 .ln>span").forEach((l, k) => l.style.transitionDelay = k * 80 + "ms");
+  $$(".hero .ent").forEach((e, k) => e.style.transitionDelay = (e.classList.contains("status") ? 0 : 420 + k * 60) + "ms");
+  $(".pilha").style.transitionDelay = "200ms";
+  html.classList.remove("m-enter");
+}));
+
+// Momento: a frase acende palavra por palavra conforme a página desce
+(() => {
+  const m = $("#momento"), p = $("#momento p");
+  const partes = [];
+  p.childNodes.forEach((n) => {
+    if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w) => partes.push(w.trim() ? `<span>${w}</span>` : w));
+    else partes.push(n.outerHTML);
+  });
+  p.innerHTML = partes.join("");
+  const palavras = $$("span", p);
+  const pintar = () => {
+    const r = m.getBoundingClientRect();
+    const prog = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const n = Math.round(prog * 1.15 * palavras.length);
+    palavras.forEach((w, k) => w.classList.toggle("on", k < n));
+  };
+  addEventListener("scroll", pintar, { passive: true }); pintar();
+})();
 </script>
 </body>
 </html>
