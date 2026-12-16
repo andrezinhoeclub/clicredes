@@ -73,15 +73,12 @@ h1 .serif{font-size:1.06em}
 .provas b{display:block;color:var(--tinta);font-size:15px}
 
 /* pilha de telas reais no hero */
-.pilha{position:relative;height:560px;perspective:1400px}
-.tela{position:absolute;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(17,19,18,.35),0 0 0 1px rgba(17,19,18,.08);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer}
+.pilha{position:relative;height:640px}
+.tela{position:absolute;left:50%;top:10px;width:250px;margin-left:-125px;aspect-ratio:9/19.5;border-radius:38px;border:8px solid #111;overflow:hidden;background:#111;box-shadow:0 34px 60px -22px rgba(17,19,18,.45);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;cursor:pointer}
 .tela img{width:100%;height:100%;object-fit:cover;object-position:top}
-.tela.pc{width:100%;aspect-ratio:1400/845;top:40px;left:0}
-.tela.cel{width:250px;aspect-ratio:9/16;border-radius:30px;border:7px solid #111}
-.tela[data-pos="0"]{transform:translate3d(0,0,0) rotate(0);z-index:3}
-.tela[data-pos="1"]{transform:translate3d(36px,-28px,-80px) rotate(3deg);z-index:2;filter:brightness(.92)}
-.tela[data-pos="2"]{transform:translate3d(70px,-56px,-160px) rotate(6deg);z-index:1;filter:brightness(.85)}
-.tela.cel[data-pos="0"]{transform:translate3d(0,0,0)}
+.tela[data-pos="0"]{transform:translateX(0) scale(1);z-index:3}
+.tela[data-pos="1"]{transform:translateX(-150px) rotate(-7deg) scale(.86);z-index:2;filter:brightness(.9)}
+.tela[data-pos="2"]{transform:translateX(150px) rotate(7deg) scale(.86);z-index:1;filter:brightness(.9)}
 .pilha .rot{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:14px}
 .pilha .rot b{font-size:15px}
 .pilha .rot small{display:block;color:var(--cinza);font-size:13px}
@@ -128,10 +125,10 @@ h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.04em;font-
 .vis .navegador .barra i{width:10px;height:10px;border-radius:50%;background:var(--linha)}
 .vis .navegador .barra span{margin:0 auto;font-size:12px;color:var(--cinza);background:var(--papel);border-radius:6px;padding:3px 40px}
 .vis .carrossel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:6px 4px 14px;scrollbar-width:thin;cursor:grab}
-.vis .carrossel img{flex:none;width:230px;border-radius:22px;scroll-snap-align:center;box-shadow:0 24px 40px -20px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none}
+.vis .carrossel .moldura-cel{width:230px}
 .vis .arraste{position:absolute;bottom:14px;font-size:12.5px;color:var(--cinza)}
-.vis .moldura-cel{width:300px;border-radius:38px;border:9px solid #111;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);aspect-ratio:9/17;background:#0c0a08}
-.vis .moldura-cel img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.moldura-cel{position:relative;flex:none;width:270px;border-radius:40px;border:9px solid #111;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);aspect-ratio:9/19.5;background:#111;scroll-snap-align:center}
+.moldura-cel img{width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
 .troca-anim{animation:surgir .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes surgir{from{opacity:0;transform:translateY(16px)}}
 
@@ -201,7 +198,7 @@ footer a:hover{color:var(--tinta)}
 
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;gap:30px}
-  .pilha{height:440px}
+  .pilha{height:560px}
   .palco{grid-template-columns:1fr}
   .palco .vis{order:-1;min-height:380px}
   .orc{grid-template-columns:1fr;padding:50px 30px}
@@ -217,14 +214,16 @@ footer a:hover{color:var(--tinta)}
   .topo .btn .seta{display:none}
   .hero{padding-top:30px}
   .hero .sub{font-size:17px}
-  .pilha{height:330px}
-  .tela.cel{width:150px;border-width:5px;border-radius:20px}
+  .pilha{height:460px}
+  .tela{width:190px;margin-left:-95px;border-width:6px;border-radius:30px}
+  .tela[data-pos="1"]{transform:translateX(-95px) rotate(-7deg) scale(.82)}
+  .tela[data-pos="2"]{transform:translateX(95px) rotate(7deg) scale(.82)}
   section{padding:80px 0}
   .palco{border-radius:24px}
   .palco .txt{padding:32px 24px}
   .palco h3{font-size:34px}
-  .vis .moldura-cel{width:220px}
-  .vis .carrossel img{width:190px}
+  .moldura-cel{width:220px}
+  .vis .carrossel .moldura-cel{width:190px}
   .serv summary{grid-template-columns:40px 1fr auto}
   .serv .corpo{grid-template-columns:1fr;padding-left:0}
   .serv .corpo p,.serv .corpo .tags{grid-column:1}
@@ -265,9 +264,9 @@ footer a:hover{color:var(--tinta)}
     </div>
 
     <div class="pilha" id="pilha" aria-label="Projetos no ar">
-      <div class="tela pc" data-i="0" data-pos="0"><img src="img/eclub-site.jpg" alt="Site da E-Club"></div>
-      <div class="tela cel" data-i="1" data-pos="1" style="right:30px;top:0"><img src="img/pet-2.jpg" alt="App Pet em Dia"></div>
-      <div class="tela pc" data-i="2" data-pos="2"><img src="img/comunidade-app.jpg" alt="App Comunidade Liberal" style="object-position:center"></div>
+      <div class="tela" data-pos="0"><img src="img/eclub-cel.jpg" alt="Site da E-Club no celular"></div>
+      <div class="tela" data-pos="1"><img src="img/pet-cel-2.jpg" alt="App Pet em Dia"></div>
+      <div class="tela" data-pos="2"><img src="img/comunidade-cel.jpg" alt="App Comunidade Liberal"></div>
       <div class="rot">
         <div id="rotulo"><b>E-Club Curitiba</b><small>Site + lista + portaria</small></div>
         <div class="pontos" id="pontos"><button class="on" aria-label="E-Club"></button><button aria-label="Pet em Dia"></button><button aria-label="Comunidade Liberal"></button></div>
@@ -278,7 +277,7 @@ footer a:hover{color:var(--tinta)}
   <div class="noar">
     <div class="wrap">
       <span>No ar agora →</span>
-      <a href="https://eclub.curitiba.br" target="_blank" rel="noopener"><img src="img/eclub-site.jpg" alt="" style="object-position:18% 2%">eclub.curitiba.br</a>
+      <a href="https://eclub.curitiba.br" target="_blank" rel="noopener"><img src="img/eclub-cel.jpg" alt="" style="object-position:0 0">eclub.curitiba.br</a>
       <a href="https://comunidadeliberal.com.br" target="_blank" rel="noopener"><img src="img/comunidade-logo.png" alt="" style="background:#1a140c;object-fit:contain">Comunidade Liberal</a>
       <a href="https://play.google.com/store/apps/details?id=br.com.petemdia.pet_em_dia" target="_blank" rel="noopener"><img src="img/pet-icone.png" alt="">Pet em Dia</a>
       <a href="https://play.google.com/store/apps/developer?id=Clic+Redes" target="_blank" rel="noopener">▶ Clic Redes na Google Play</a>
@@ -293,7 +292,7 @@ footer a:hover{color:var(--tinta)}
       </div>
 
       <div class="abas" role="tablist">
-        <button role="tab" aria-selected="true" data-p="eclub"><img src="img/eclub-site.jpg" alt="" style="object-position:18% 2%">E-Club</button>
+        <button role="tab" aria-selected="true" data-p="eclub"><img src="img/eclub-cel.jpg" alt="" style="object-position:0 0">E-Club</button>
         <button role="tab" aria-selected="false" data-p="pet"><img src="img/pet-icone.png" alt="">Pet em Dia</button>
         <button role="tab" aria-selected="false" data-p="cl"><img src="img/comunidade-logo.png" alt="" style="background:#1a140c;object-fit:contain">Comunidade Liberal</button>
       </div>
@@ -436,7 +435,7 @@ const projetos = {
     itens: ["Cliente coloca o nome na lista em segundos", "Pagamento por PIX com confirmação automática", "Portaria lê o QR e funciona até sem internet", "Painel com vendas e lista da noite em tempo real"],
     stack: ["Site", "Supabase", "PIX · Mercado Pago", "QR Code"],
     link: ["https://eclub.curitiba.br", "Visitar o site"],
-    vis: `<div class="navegador"><div class="barra"><i></i><i></i><i></i><span>eclub.curitiba.br</span></div><img src="img/eclub-site.jpg" alt="Site da E-Club"></div>`
+    vis: `<div class="moldura-cel"><img src="img/eclub-cel.jpg" alt="Site da E-Club no celular"></div>`
   },
   pet: {
     tipo: "App Android · Assinatura",
@@ -445,7 +444,7 @@ const projetos = {
     itens: ["Publicado na Google Play", "Login com Google e digital", "Plano grátis e Plus por assinatura na loja", "Painel para petshops e veterinários parceiros"],
     stack: ["Flutter", "Supabase", "Google Play", "Mapas"],
     link: ["https://play.google.com/store/apps/details?id=br.com.petemdia.pet_em_dia", "Ver na Google Play"],
-    vis: `<div class="carrossel" id="carrossel"><img src="img/pet-1.jpg" alt="Descontos perto de você"><img src="img/pet-2.jpg" alt="Plaquinha QR"><img src="img/pet-3.jpg" alt="Carteirinha de vacina"></div><span class="arraste">← arraste para ver mais telas →</span>`
+    vis: `<div class="carrossel" id="carrossel"><div class="moldura-cel"><img src="img/pet-cel-1.jpg" alt="Descontos perto de você"></div><div class="moldura-cel"><img src="img/pet-cel-2.jpg" alt="Plaquinha QR"></div><div class="moldura-cel"><img src="img/pet-cel-3.jpg" alt="Carteirinha de vacina"></div></div><span class="arraste">← arraste para ver mais telas →</span>`
   },
   cl: {
     tipo: "App Android · Comunidade fechada +18",
@@ -454,7 +453,7 @@ const projetos = {
     itens: ["Publicado na Google Play", "Entrada só por convite e perfis verificados", "Álbuns privados com pedido de acesso", "Bloqueio de print e gravação de tela"],
     stack: ["Flutter", "Supabase", "Google Play", "Mapas"],
     link: ["https://comunidadeliberal.com.br", "Conhecer a Comunidade"],
-    vis: `<div class="moldura-cel"><img src="img/comunidade-app.jpg" alt="Tela de entrada da Comunidade Liberal"></div>`
+    vis: `<div class="moldura-cel"><img src="img/comunidade-cel.jpg" alt="Tela de entrada da Comunidade Liberal"></div>`
   }
 };
 function abrir(id) {
