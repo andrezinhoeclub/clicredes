@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contas · Clic Redes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{
+    --fundo:#f4f6f8; --cartao:#ffffff; --texto:#14212b; --suave:#5b6b78;
+    --borda:#dde3e8; --marca:#0f766e; --marca-escura:#0b5c56;
+    --ok:#067647; --ok-fundo:#ecfdf3; --erro:#b42318; --erro-fundo:#fef3f2;
+    --aviso:#b54708; --aviso-fundo:#fffaeb;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,sans-serif}
+  header{background:var(--cartao);border-bottom:1px solid var(--borda)}
+  .topo{max-width:880px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px}
+  .logo span{width:30px;height:30px;border-radius:8px;background:var(--marca);color:#fff;display:grid;place-items:center;font-size:15px}
+  nav{display:flex;gap:4px;margin-left:12px;flex:1;overflow-x:auto}
+  nav a{padding:7px 11px;border-radius:7px;color:var(--suave);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+  nav a.ativo{background:#e6f4f2;color:var(--marca)}
+  nav a.breve{opacity:.45;pointer-events:none}
+  .sair{background:none;border:1px solid var(--borda);border-radius:7px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--suave)}
+  main{max-width:880px;margin:0 auto;padding:28px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{margin:0 0 22px;color:var(--suave);font-size:14px}
+  .aviso{padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:18px;display:none}
+  .aviso.ok{display:block;background:var(--ok-fundo);color:var(--ok)}
+  .aviso.erro{display:block;background:var(--erro-fundo);color:var(--erro)}
+  .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:20px}
+  .conectar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:9px;border:1px solid var(--borda);
+       background:var(--cartao);font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--texto)}
+  .btn.principal{background:var(--marca);border-color:var(--marca);color:#fff}
+  .btn.principal:hover{background:var(--marca-escura)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .lista{display:flex;flex-direction:column;gap:10px}
+  .conta{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--borda);border-radius:10px;background:var(--cartao)}
+  .conta img,.conta .sem-foto{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#e9edf0;flex:none}
+  .conta .info{flex:1;min-width:0}
+  .conta .nome{font-weight:600;font-size:15px}
+  .conta .det{font-size:13px;color:var(--suave);margin-top:2px}
+  .selo{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .selo.ok{background:var(--ok-fundo);color:var(--ok)}
+  .selo.aviso{background:var(--aviso-fundo);color:var(--aviso)}
+  .selo.erro{background:var(--erro-fundo);color:var(--erro)}
+  .rede-ic{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;font-size:11px;color:#fff;flex:none;vertical-align:middle}
+  .rede-ic.instagram{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+  .rede-ic.facebook{background:#1877f2}
+  .rede-ic.youtube{background:#ff0000}
+  .rede-ic.tiktok{background:#111}
+  .btn .rede-ic{width:20px;height:20px;font-size:12px}
+  .conta .foto{position:relative;flex:none}
+  .conta .foto .rede-ic{position:absolute;right:-4px;bottom:-4px;border:2px solid #fff;box-sizing:content-box}
+  .dica{font-size:13px;color:var(--suave);margin:-8px 0 16px}
+  .remover{background:none;border:0;color:var(--suave);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+  .vazio{color:var(--suave);font-size:14px;padding:18px;text-align:center;border:1px dashed var(--borda);border-radius:10px}
+  .marca-nova label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .marca-nova input{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--borda);border-radius:9px;font:inherit;font-size:15px;margin-bottom:12px}
+  footer{text-align:center;font-size:12px;color:var(--suave);padding:0 16px 28px}
+  @media (max-width:900px){ .topo{flex-wrap:wrap} nav{order:3;flex-basis:100%;margin-left:0} .sair{margin-left:auto} }
+  @media (max-width:560px){ .conta{flex-wrap:wrap} }
+  .mover{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--borda,#dde3e8);border-radius:7px;background:#fff;max-width:150px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="logo"><span>C</span>Clic Redes</div>
+    <nav>
+      <a href="planejamento.html">Planejamento</a>
+      <a href="metricas.html">Métricas</a>
+      <a href="caixa.html">Caixa de entrada</a>
+      <a class="ativo" href="contas.html">Contas</a>
+    </nav>
+    <button class="sair" id="sair">Sair</button>
+  </div>
+</header>
+
+<main>
+  <h1>Contas conectadas</h1>
+  <p class="sub" id="sub">Carregando...</p>
+  <div class="aviso" id="aviso"></div>
+
+  <!-- Aparece so na primeira vez, quando ainda nao existe marca -->
+  <section class="cartao marca-nova" id="marcaNova" hidden>
+    <label for="nomeMarca">Nome da nova empresa</label>
+    <input id="nomeMarca" value="" placeholder="Ex.: E-Club, Remixinho" maxlength="60">
+    <br><button class="btn principal" id="criarMarca">Criar empresa</button>
+    <button class="btn" id="cancelarMarca" hidden>Cancelar</button>
+  </section>
+
+  <section id="painel" hidden>
+    <div class="conectar">
+      <button class="btn principal" id="conectarFb" title="Traz as Páginas do Facebook e os Instagrams ligados a elas"><span class="rede-ic facebook"><i class="fa-brands fa-facebook-f"></i></span> Conectar com Facebook</button>
+      <button class="btn" id="conectarIg" title="Para Instagram sem Página do Facebook (precisa ser testador do app)"><span class="rede-ic instagram"><i class="fa-brands fa-instagram"></i></span> Conectar só o Instagram</button>
+      <button class="btn" id="conectarYt" title="Conecta um canal do YouTube pelo login do Google"><span class="rede-ic youtube"><i class="fa-brands fa-youtube"></i></span> Conectar YouTube</button>
+      <button class="btn" id="conectarTt" title="Conecta um perfil do TikTok pelo login do próprio TikTok"><span class="rede-ic tiktok"><i class="fa-brands fa-tiktok"></i></span> Conectar TikTok</button>
+    </div>
+    <p class="dica">Use <b>Conectar com Facebook</b> para trazer as Páginas e os Instagrams ligados a elas. <b>Conectar só o Instagram</b> é para contas sem Página do Facebook. <b>Conectar YouTube</b> abre o login do Google: entre com o e-mail dono do canal.</p>
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+<footer>Clic Redes · contas.html v1.8</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="marca.js"></script>
+<script>
+  const SUPABASE_URL = "https://ochesgabptfapmogxmvv.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_J06qsVfOBpm4LdMu-hmkiQ_LO7TIyfE";
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const REDES = { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok" };
+  const ICONE = {
+    instagram: '<i class="fa-brands fa-instagram"></i>',
+    facebook: '<i class="fa-brands fa-facebook-f"></i>',
+    youtube: '<i class="fa-brands fa-youtube"></i>',
+    tiktok: '<i class="fa-brands fa-tiktok"></i>',
+  };
+  const icone = (rede) => `<span class="rede-ic ${rede}" title="${rede}">${ICONE[rede] || ""}</span>`;
+
+  const ERROS = {
+    cancelado: "Conexão cancelada.",
+    sem_paginas: "Nenhuma Página foi liberada. Na janela do Facebook, marque as Páginas (e os Instagrams) que quer usar.",
+    retorno_invalido: "O Instagram não devolveu os dados. Tente de novo.",
+    tempo_esgotado: "Passou muito tempo entre o clique e o retorno. Tente de novo.",
+    troca_codigo: "O Instagram recusou a autorização. Confira se a conta é testadora do app.",
+    troca_longa: "Não foi possível gerar o acesso de 60 dias. Tente de novo.",
+    perfil: "Não foi possível ler o perfil. A conta precisa ser profissional.",
+    salvar: "A conta foi autorizada, mas não foi salva. Tente de novo.",
+    inesperado: "Erro inesperado. Tente de novo em alguns minutos.",
+    yt_permissoes: "Na tela do Google, deixe marcadas todas as permissões do YouTube e tente de novo.",
+    troca_codigo_yt: "O Google recusou a autorização. Tente de novo.",
+    sem_canal: "Essa conta Google não tem canal no YouTube. Escolha a conta (ou o canal) certo.",
+    sem_refresh: "O Google não liberou o acesso contínuo. Remova o Clic Redes em myaccount.google.com/permissions e conecte de novo.",
+    troca_codigo_tt: "O TikTok recusou a autorização. Tente de novo.",
+    tt_permissoes: "Na tela do TikTok, deixe marcadas todas as permissões e tente de novo.",
+  };
+
+  let marca = null;
+  const $ = (id) => document.getElementById(id);
+  const pedirNova = new URLSearchParams(location.search).get("nova") === "1";
+
+  function mostrarAviso(texto, tipo) {
+    const a = $("aviso");
+    a.textContent = texto;
+    a.className = "aviso " + tipo;
+  }
+
+  function esc(t) {
+    return String(t ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // Mensagem vinda do retorno do Instagram
+  (function lerRetorno() {
+    const p = new URLSearchParams(location.search);
+    if (p.get("conectado") === "facebook") {
+      const pg = Number(p.get("paginas") || 0), ig = Number(p.get("instagrams") || 0);
+      mostrarAviso(`Facebook conectado: ${pg} Página(s) e ${ig} Instagram(s) ligados a elas.`, "ok");
+    } else if (p.get("conectado") === "tiktok") {
+      mostrarAviso(`TikTok "${p.get("nome") || ""}" conectado com sucesso.`, "ok");
+    } else if (p.get("conectado") === "youtube") {
+      mostrarAviso(`Canal do YouTube "${p.get("canal") || ""}" conectado com sucesso.`, "ok");
+    } else if (p.get("conectado")) {
+      mostrarAviso(`Instagram @${p.get("usuario") || ""} conectado com sucesso.`, "ok");
+    } else if (p.get("erro")) {
+      mostrarAviso(ERROS[p.get("erro")] || "Não foi possível conectar.", "erro");
+    }
+    if (p.toString()) history.replaceState(null, "", "contas.html");
+  })();
+
+  async function iniciar() {
+    const { data } = await sb.auth.getSession();
+    if (!data.session) { location.href = "entrar.html"; return; }
+
+    marca = await ClicMarca.carregar(sb);
+    if (!marca || pedirNova) {
+      $("sub").textContent = marca ? "Crie uma nova empresa para separar as contas dela." : "Antes de conectar, crie a sua empresa.";
+      $("marcaNova").hidden = false;
+      $("cancelarMarca").hidden = !marca;
+      $("painel").hidden = true;
+      $("nomeMarca").focus();
+      return;
+    }
+    $("sub").textContent = `Empresa: ${marca.nome} · as contas conectadas aqui ficam nesta empresa`;
+    $("marcaNova").hidden = true;
+    $("painel").hidden = false;
+    await carregarContas();
+  }
+
+  async function carregarContas() {
+    const { data: contas, error } = await sb.from("contas_redes")
+      .select("id, rede, via, nome, usuario, foto_url, token_expira_em, ativo")
+      .eq("marca_id", marca.id).order("criado_em");
+    const lista = $("lista");
+    if (error) { lista.innerHTML = '<div class="vazio">Erro ao carregar as contas.</div>'; return; }
+    if (!contas.length) {
+      lista.innerHTML = '<div class="vazio">Nenhuma conta conectada ainda.</div>';
+      return;
+    }
+    lista.innerHTML = contas.map((c) => {
+      const dias = c.token_expira_em
+        ? Math.floor((new Date(c.token_expira_em) - Date.now()) / 86400000) : null;
+      let selo = '<span class="selo ok">Conectada</span>';
+      if (dias !== null && dias < 0) selo = '<span class="selo erro">Expirada · reconecte</span>';
+      else if (dias !== null && dias <= 10) selo = `<span class="selo aviso">Expira em ${dias} dia(s)</span>`;
+      const foto = c.foto_url
+        ? `<img src="${esc(c.foto_url)}" alt="">`
+        : '<div class="sem-foto"></div>';
+      const validade = c.token_expira_em
+        ? ` · acesso válido até ${new Date(c.token_expira_em).toLocaleDateString("pt-BR")}` : "";
+      return `<div class="conta">
+        <div class="foto">${foto}${icone(c.rede)}</div>
+        <div class="info">
+          <div class="nome">${esc(c.nome || c.usuario)}</div>
+          <div class="det">${REDES[c.rede] || c.rede} · ${c.rede === "facebook" ? "Página" : c.rede === "youtube" ? "Canal" : c.rede === "tiktok" ? "Perfil" : "@" + esc(c.usuario)}${c.rede === "instagram" && c.via === "facebook" ? " · pelo Facebook" : ""}${validade}</div>
+        </div>
+        ${selo}
+        ${ClicMarca.lista.length > 1 ? `<select class="mover" data-id="${c.id}" aria-label="Mover para outra empresa" title="Mover para outra empresa">
+          ${ClicMarca.lista.map((m) => `<option value="${m.id}" ${m.id === marca.id ? "selected" : ""}>${esc(m.nome)}</option>`).join("")}
+        </select>` : ""}
+        <button class="remover" data-id="${c.id}" data-nome="${esc(c.nome || c.usuario)}">Remover</button>
+      </div>`;
+    }).join("");
+
+    lista.querySelectorAll(".remover").forEach((b) =>
+      b.addEventListener("click", () => remover(b.dataset.id, b.dataset.nome)));
+    lista.querySelectorAll(".mover").forEach((s) =>
+      s.addEventListener("change", () => mover(s.dataset.id, s.value)));
+  }
+
+  async function mover(id, novaMarca) {
+    const destino = ClicMarca.lista.find((m) => m.id === novaMarca);
+    if (!destino || novaMarca === marca.id) return;
+    const { error } = await sb.from("contas_redes").update({ marca_id: novaMarca }).eq("id", id);
+    if (error) { mostrarAviso("Não foi possível mover a conta.", "erro"); return; }
+    mostrarAviso(`Conta movida para ${destino.nome}. Os posts antigos dela continuam onde estavam.`, "ok");
+    carregarContas();
+  }
+
+  async function remover(id, nome) {
+    if (!confirm(`Remover ${nome} do Clic Redes? Os posts agendados para ela deixam de sair.`)) return;
+    const { error } = await sb.from("contas_redes").delete().eq("id", id);
+    if (error) mostrarAviso("Não foi possível remover.", "erro");
+    else { mostrarAviso(`${nome} removida.`, "ok"); carregarContas(); }
+  }
+
+  $("criarMarca").addEventListener("click", async () => {
+    const nome = $("nomeMarca").value.trim();
+    if (!nome) return;
+    $("criarMarca").disabled = true;
+    const { data: nova, error } = await sb.from("marcas").insert({ nome }).select("id").single();
+    $("criarMarca").disabled = false;
+    if (error || !nova) { mostrarAviso("Não foi possível criar a empresa.", "erro"); return; }
+    ClicMarca.escolher(nova.id);
+    location.href = "contas.html";
+  });
+  $("cancelarMarca").addEventListener("click", () => { location.href = "contas.html"; });
+
+  async function conectar(botaoId, funcao, textoEspera) {
+    const btn = $(botaoId);
+    const original = btn.innerHTML;
+    btn.disabled = true; btn.textContent = textoEspera;
+    const { data, error } = await sb.functions.invoke(funcao, { body: { marca_id: marca.id } });
+    if (error || !data?.url) {
+      let msg = data?.erro;
+      if (!msg && error?.context) { try { msg = (await error.context.json()).erro; } catch (_) { /* sem corpo */ } }
+      mostrarAviso("Não foi possível iniciar a conexão. " + (msg || "Tente de novo."), "erro");
+      btn.disabled = false; btn.innerHTML = original;
+      return;
+    }
+    location.href = data.url;
+  }
+  $("conectarFb").addEventListener("click", () => conectar("conectarFb", "facebook-iniciar", "Abrindo o Facebook..."));
+  $("conectarTt").addEventListener("click", () => conectar("conectarTt", "tiktok-iniciar", "Abrindo o TikTok..."));
+  $("conectarYt").addEventListener("click", () => conectar("conectarYt", "youtube-iniciar", "Abrindo o Google..."));
+  $("conectarIg").addEventListener("click", () => conectar("conectarIg", "instagram-iniciar", "Abrindo o Instagram..."));
+
+  $("sair").addEventListener("click", async () => {
+    await sb.auth.signOut();
+    location.href = "entrar.html";
+  });
+
+  iniciar();
+</script>
+</body>
+</html>
