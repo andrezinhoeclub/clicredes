@@ -217,6 +217,44 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .momento p span.on{color:var(--tinta)}
 .momento p span.serif.on{color:var(--verde)}
 
+/* agência */
+.ag{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.ag .selo{display:inline-flex;gap:8px;align-items:center;background:var(--verde-claro);color:var(--verde);font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.ag .selo i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
+.ag h2{margin-bottom:20px}
+.ag .lead{color:var(--cinza);max-width:520px;margin-bottom:30px}
+.inclui{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-bottom:34px;max-width:540px}
+.inclui span{display:flex;gap:10px;align-items:center;font-weight:500;padding:12px 0;border-bottom:1px solid var(--linha)}
+.inclui span::before{content:"";width:18px;height:18px;flex:none;border-radius:6px;background:var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23111312' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+.passos div{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:16px}
+.passos b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;color:var(--verde);margin-bottom:8px}
+.passos strong{display:block;font-size:15px;margin-bottom:2px}
+.passos small{color:var(--cinza);font-size:13.5px;line-height:1.4;display:block}
+.cal{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:22px;box-shadow:0 30px 60px -30px rgba(17,19,18,.25)}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cal-top h4{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.cal-top h4 .serif{font-size:1.15em}
+.cal .ok{font-size:13px;font-weight:600;background:var(--tinta);color:#fff;padding:6px 12px;border-radius:99px}
+.cal-dias,.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dias span{font-size:11px;color:var(--cinza);text-align:center;text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px}
+.cal-grade>div{aspect-ratio:1/1.25;border-radius:10px;background:var(--papel);position:relative;overflow:hidden;font-size:10.5px}
+.cal-grade>div em{position:absolute;top:5px;left:7px;font-style:normal;color:var(--cinza);font-size:11px;z-index:2}
+.cal-grade>div.f{background:var(--papel2)}
+.cal-grade>div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.cal-grade>div b{position:absolute;left:5px;right:5px;bottom:5px;z-index:2;font-weight:600;font-size:10px;background:rgba(255,255,255,.92);border-radius:6px;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-grade>div.t-reel{background:var(--tinta)}.cal-grade>div.t-reel em{color:#9aa09a}
+.cal-grade>div.t-story{background:var(--marca)}
+.cal-grade>div.t-post{background:var(--verde)}.cal-grade>div.t-post em{color:#bfe0d6}
+.cal-grade>div.img em{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cal-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--cinza)}
+.cal-leg span{display:flex;gap:6px;align-items:center}.cal-leg i{width:10px;height:10px;border-radius:3px}
+.cal-msg{margin-top:16px;display:flex;gap:12px;align-items:center;border-top:1px solid var(--linha);padding-top:16px}
+.cal-msg .av{width:34px;height:34px;border-radius:50%;background:var(--verde-claro);display:grid;place-items:center;font-weight:700;color:var(--verde);font-size:14px;flex:none}
+.cal-msg p{font-size:14px;line-height:1.35}.cal-msg small{color:var(--cinza);display:block;font-size:12.5px}
+.cal-msg .resp{margin-left:auto;font-size:12px;font-weight:600;color:var(--verde);background:var(--verde-claro);padding:5px 10px;border-radius:99px;white-space:nowrap}
+@media (max-width:1000px){.ag{grid-template-columns:1fr;gap:40px}}
+@media (max-width:640px){.inclui{grid-template-columns:1fr}.passos{grid-template-columns:1fr}.cal{padding:16px}.cal-grade>div b{font-size:8.5px;padding:2px 3px}}
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;gap:30px}
   .pilha{height:560px}
@@ -261,7 +299,7 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 <header id="topo">
   <div class="wrap topo">
     <a href="#" class="marca"><img src="icone-app.png" alt="">Clic Redes</a>
-    <nav class="menu"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#perguntas">Dúvidas</a></nav>
+    <nav class="menu"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#agencia">Agência</a><a href="#orcamento">Orçamento</a><a href="#perguntas">Dúvidas</a></nav>
     <a href="#orcamento" class="btn btn-tinta">Começar projeto <span class="seta">↗</span></a>
   </div>
 </header>
@@ -335,8 +373,33 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
           <div class="corpo"><p>Lista de convidados, portaria com QR Code, reservas, cadastro de clientes e relatórios. Tudo em tempo real, no computador e no celular.</p><div class="tags"><span>Portaria QR</span><span>Reservas</span><span>Painel admin</span><span>Relatórios</span></div></div></details>
         <details class="serv"><summary><span class="n">04</span><h3>Pagamentos online</h3><span class="mais">+</span></summary>
           <div class="corpo"><p>Venda de ingressos, camarotes, planos e mensalidades com PIX, cartão ou pela própria Play Store, com aviso automático quando o pagamento cai.</p><div class="tags"><span>PIX</span><span>Mercado Pago</span><span>Cartão</span><span>Planos</span></div></div></details>
-        <details class="serv"><summary><span class="n">05</span><h3>Instagram no ritmo certo</h3><span class="mais">+</span></summary>
-          <div class="corpo"><p>A gente monta o calendário do mês, prepara as artes e deixa posts, stories e reels programados no melhor horário. As mensagens do Direct não ficam sem resposta, e no fim do mês você vê o que trouxe resultado.</p><div class="tags"><span>Calendário do mês</span><span>Artes e reels</span><span>Direct respondido</span><span>Relatório mensal</span></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="agencia" style="padding-top:20px">
+    <div class="wrap">
+      <div class="num">03 · Agência</div>
+      <div class="ag">
+        <div>
+          <span class="selo"><i></i>Agência de marketing e social media</span>
+          <h2>Sua marca no Instagram <span class="serif">todo dia, sem você correr atrás.</span></h2>
+          <p class="lead">Além de criar sites e aplicativos, o Clic cuida do Instagram da sua empresa: do planejamento do mês ao relatório no fim dele. Você aprova, a gente faz acontecer.</p>
+          <div class="inclui"><span>Planejamento do mês</span><span>Artes e reels</span><span>Stories toda semana</span><span>Legendas que chamam</span><span>Direct respondido</span><span>Relatório mensal</span></div>
+          <div class="passos">
+            <div><b>1</b><strong>Conversa</strong><small>Entendemos sua marca, seu público e o que vende.</small></div>
+            <div><b>2</b><strong>Calendário</strong><small>Você recebe o mês pronto e aprova antes de ir ao ar.</small></div>
+            <div><b>3</b><strong>No ar</strong><small>Posts no melhor horário e o resultado no fim do mês.</small></div>
+          </div>
+          <a href="https://wa.me/5541995906901?text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20ag%C3%AAncia%20de%20marketing%20e%20social%20media%20do%20Clic%20para%20o%20meu%20Instagram." target="_blank" rel="noopener" class="btn btn-tinta">Quero meu Instagram em dia <span class="seta">↗</span></a>
+        </div>
+        <div class="cal" aria-hidden="true">
+          <div class="cal-top"><h4>Calendário de <span class="serif">janeiro</span></h4><span class="ok">Aprovado ✓</span></div>
+          <div class="cal-dias"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+          <div class="cal-grade"><div class="f"><em>1</em></div><div><em>2</em></div><div class="t-post"><em>3</em><b>Post</b></div><div><em>4</em></div><div class="img"><img src="img/eclub-cel.jpg" alt="" loading="lazy"><em>5</em><b>Reels</b></div><div class="t-story"><em>6</em><b>Stories</b></div><div class="t-reel"><em>7</em><b>Reels</b></div><div class="f"><em>8</em></div><div><em>9</em></div><div class="t-story"><em>10</em><b>Stories</b></div><div class="img"><img src="img/pet-cel-2.jpg" alt="" loading="lazy"><em>11</em><b>Carrossel</b></div><div><em>12</em></div><div class="t-post"><em>13</em><b>Post</b></div><div class="t-reel"><em>14</em><b>Reels</b></div></div>
+          <div class="cal-leg"><span><i style="background:var(--verde)"></i>Post</span><span><i style="background:var(--tinta)"></i>Reels</span><span><i style="background:var(--marca)"></i>Stories</span></div>
+          <div class="cal-msg"><span class="av">M</span><p>"Tem horário pra sexta?"<small>Nova mensagem no Direct</small></p><span class="resp">Respondida</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -345,7 +408,7 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
     <div class="wrap">
       <div class="orc">
         <div>
-          <div class="num">03 · Orçamento</div>
+          <div class="num">04 · Orçamento</div>
           <h2>Monte seu projeto <span class="serif">em 1 minuto.</span></h2>
           <div class="etapa">
             <h4>1. O que você precisa?</h4>
@@ -383,7 +446,7 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 
   <section id="perguntas" style="padding-top:20px">
     <div class="wrap faq">
-      <div><div class="num">04 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
+      <div><div class="num">05 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
       <div>
         <details open><summary>Quanto custa um site ou aplicativo?</summary><p>Depende do que o projeto precisa ter. Depois de uma conversa rápida, você recebe uma proposta com valor fechado e o que está incluso, sem surpresa no meio do caminho.</p></details>
         <details><summary>Vocês publicam o app na Google Play?</summary><p>Sim. Cuidamos de tudo: ícone, textos da loja, política de privacidade, testes e publicação. O Pet em Dia e a Comunidade Liberal foram publicados assim.</p></details>
