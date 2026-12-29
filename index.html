@@ -296,6 +296,8 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .plano li{display:flex;gap:10px}.plano li::before{content:"✓";color:var(--verde);font-weight:700}.plano.dest li::before{color:var(--marca)}
 .plano .btn{margin-top:auto;justify-content:center}
 .plano.dest .btn{background:var(--marca);color:var(--tinta)}
+.inclui-todos{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:26px;padding:22px 26px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);font-size:15px}
+.inclui-todos strong{margin-right:6px}.inclui-todos span{display:flex;gap:7px;align-items:center;background:var(--papel);border-radius:99px;padding:6px 13px}.inclui-todos span::before{content:"✓";color:var(--verde);font-weight:700}
 .planos-obs{color:var(--cinza);font-size:14px;margin-top:20px}
 @media (max-width:1000px){.at{grid-template-columns:1fr}.planos{grid-template-columns:1fr}}
 @media (max-width:640px){.at-fun{grid-template-columns:1fr}.at-cel{width:44%;right:-6px}}
@@ -482,41 +484,36 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
   <section id="planos" style="padding-top:20px">
     <div class="wrap">
       <div class="cab">
-        <div><div class="num">05 · Planos</div><h2>Escolha o plano. <span class="serif">Quanto mais tempo, menos você paga.</span></h2></div>
-        <p>Sem fidelidade no mensal. No semestral e no anual, o desconto já vem no valor.</p>
-      </div>
-      <div class="troca" role="group" aria-label="Período">
-        <button type="button" aria-pressed="true" data-per="m">Mensal</button>
-        <button type="button" aria-pressed="false" data-per="s">Semestral <em>-15%</em></button>
-        <button type="button" aria-pressed="false" data-per="a">Anual <em>-25%</em></button>
+        <div><div class="num">05 · Planos do Clic Atende</div><h2>R$ 1 por dia. <span class="serif">E menos ainda no plano anual.</span></h2></div>
+        <p>Baixe, teste 24 horas sem pagar nada e escolha o plano só se gostar.</p>
       </div>
       <div class="planos">
         <div class="plano">
-          <div class="tag">Robô de WhatsApp</div><h3>Clic Atende</h3>
-          <p>Boas-vindas e respostas automáticas no seu WhatsApp.</p>
-          <div class="preco" data-m="79" data-s="67" data-a="59"><b>R$ 79</b><span>/mês</span></div>
-          <div class="cobra" data-m="Cobrado todo mês" data-s="R$ 402 a cada 6 meses" data-a="R$ 708 por ano">Cobrado todo mês</div>
-          <ul><li>Até 10 números conectados</li><li>Boas-vindas com botões</li><li>Respostas automáticas ilimitadas</li><li>Campanhas de até 150 contatos</li><li>24 horas de teste grátis</li></ul>
-          <a href="atende/" class="btn btn-linha">Testar grátis</a>
-        </div>
-        <div class="plano dest">
-          <div class="tag">Mais completo</div><h3>Redes + Atende</h3>
-          <p>Instagram, Facebook, TikTok e YouTube cuidados por nós, com o Clic Atende incluso.</p>
-          <div class="preco" data-m="1.490" data-s="1.267" data-a="1.118"><b>R$ 1.490</b><span>/mês</span></div>
-          <div class="cobra" data-m="Cobrado todo mês" data-s="R$ 7.602 a cada 6 meses" data-a="R$ 13.416 por ano">Cobrado todo mês</div>
-          <ul><li>As 4 redes no calendário do mês</li><li>16 posts e reels por mês</li><li>Stories toda semana</li><li>Mensagens respondidas</li><li>Clic Atende incluso</li><li>Relatório mensal</li></ul>
-          <a href="https://wa.me/5541995906901?text=Ol%C3%A1!%20Quero%20o%20plano%20Redes%20%2B%20Atende%20do%20Clic." target="_blank" rel="noopener" class="btn">Quero esse plano <span class="seta">↗</span></a>
+          <div class="tag">Mensal</div><h3>1 mês</h3>
+          <p>Para começar sem compromisso.</p>
+          <div class="preco"><b>R$ 30</b><span>/mês</span></div>
+          <div class="cobra">Renova a cada 30 dias</div>
+          <a href="atende/" class="btn btn-linha" style="margin-top:26px">Testar grátis</a>
         </div>
         <div class="plano">
-          <div class="tag">Agência de redes</div><h3>Redes Essencial</h3>
-          <p>Instagram e Facebook sempre em dia, sem você correr atrás.</p>
-          <div class="preco" data-m="890" data-s="757" data-a="668"><b>R$ 890</b><span>/mês</span></div>
-          <div class="cobra" data-m="Cobrado todo mês" data-s="R$ 4.542 a cada 6 meses" data-a="R$ 8.016 por ano">Cobrado todo mês</div>
-          <ul><li>Instagram e Facebook</li><li>12 posts e reels por mês</li><li>Stories toda semana</li><li>Mensagens respondidas</li><li>Relatório mensal</li></ul>
-          <a href="https://wa.me/5541995906901?text=Ol%C3%A1!%20Quero%20o%20plano%20Redes%20Essencial%20do%20Clic." target="_blank" rel="noopener" class="btn btn-tinta">Quero esse plano <span class="seta">↗</span></a>
+          <div class="tag">Semestral · economize R$ 21</div><h3>6 meses</h3>
+          <p>Meio ano de atendimento automático.</p>
+          <div class="preco"><b>R$ 159</b><span>à vista</span></div>
+          <div class="cobra">Sai por R$ 26,50 por mês</div>
+          <a href="atende/" class="btn btn-tinta" style="margin-top:26px">Testar grátis</a>
+        </div>
+        <div class="plano dest">
+          <div class="tag">Anual · mais econômico</div><h3>1 ano</h3>
+          <p>O melhor preço, sem se preocupar com renovação.</p>
+          <div class="preco"><b>R$ 299</b><span>à vista</span></div>
+          <div class="cobra">Sai por R$ 24,92 por mês · economize R$ 61</div>
+          <a href="atende/" class="btn" style="margin-top:26px">Testar grátis <span class="seta">↗</span></a>
         </div>
       </div>
-      <p class="planos-obs">Sites, aplicativos e sistemas têm orçamento sob medida: monte o seu logo abaixo.</p>
+      <div class="inclui-todos">
+        <strong>Todos os planos incluem:</strong>
+        <span>Até 10 números conectados</span><span>Boas-vindas com botões</span><span>Respostas automáticas sem limite</span><span>Campanhas de até 150 contatos</span><span>Atualizações grátis</span><span>Suporte pelo WhatsApp</span>
+      </div>
     </div>
   </section>
 
@@ -742,11 +739,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   };
   addEventListener("scroll", pintar, { passive: true }); pintar();
 })();
-</script>
-<script>
-(function(){var bs=document.querySelectorAll('.troca button');bs.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.per;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-document.querySelectorAll('.preco').forEach(function(p){p.querySelector('b').textContent='R$ '+p.dataset[k]});
-document.querySelectorAll('.cobra').forEach(function(c){c.textContent=c.dataset[k]})})})})();
 </script>
 </body>
 </html>
