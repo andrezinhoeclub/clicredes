@@ -219,8 +219,8 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 
 /* agência */
 .ag{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.ag .selo{display:inline-flex;gap:8px;align-items:center;background:var(--verde-claro);color:var(--verde);font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;margin-bottom:22px}
-.ag .selo i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
+.ag .selo,.at .selo{display:inline-flex;gap:8px;align-items:center;background:var(--verde-claro);color:var(--verde);font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.ag .selo i,.at .selo i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
 .ag h2{margin-bottom:20px}
 .ag .lead{color:var(--cinza);max-width:520px;margin-bottom:30px}
 .inclui{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-bottom:34px;max-width:540px}
@@ -260,6 +260,45 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .cal-msg .av{width:34px;height:34px;border-radius:50%;background:var(--verde-claro);display:grid;place-items:center;font-weight:700;color:var(--verde);font-size:14px;flex:none}
 .cal-msg p{font-size:14px;line-height:1.35}.cal-msg small{color:var(--cinza);display:block;font-size:12.5px}
 .cal-msg .resp{margin-left:auto;font-size:12px;font-weight:600;color:var(--verde);background:var(--verde-claro);padding:5px 10px;border-radius:99px;white-space:nowrap}
+/* clic atende */
+.at{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.at .lead{color:var(--cinza);max-width:500px;margin:20px 0 28px}
+.at-palco{position:relative;padding:0 0 40px 0}
+.janela{background:#fff;border:1px solid var(--linha);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(17,19,18,.3)}
+.janela .barra{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--linha);background:var(--papel2)}
+.janela .barra i{width:11px;height:11px;border-radius:50%;background:#d3cfc6}
+.janela .barra span{margin-left:10px;font-size:13px;color:var(--cinza);font-weight:500}
+.janela img{display:block;width:100%}
+.at-cel{position:absolute;right:-18px;bottom:0;width:38%;border-radius:30px;background:#111;padding:8px;box-shadow:0 40px 70px -25px rgba(0,0,0,.45);transform:rotate(3deg)}
+.at-cel img{display:block;width:100%;border-radius:23px}
+.at-fun{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-bottom:30px;max-width:520px}
+.at-fun div strong{display:block;font-size:16px}.at-fun div small{color:var(--cinza);font-size:14px;line-height:1.4;display:block}
+.at-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.at-nota{font-size:14px;color:var(--cinza);margin-top:14px}
+/* planos */
+.troca{display:inline-flex;background:var(--papel2);border-radius:99px;padding:5px;gap:4px;margin-bottom:34px}
+.troca button{padding:10px 20px;border-radius:99px;font-weight:600;font-size:15px;color:var(--cinza);transition:background .2s,color .2s}
+.troca button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.troca em{font-style:normal;font-size:12px;background:var(--marca);color:var(--tinta);padding:2px 7px;border-radius:99px;margin-left:6px}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plano{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;transition:transform .2s}
+@media (hover:hover) and (pointer:fine){.plano:hover{transform:translateY(-2px)}}
+.plano.dest{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.plano .tag{font-size:13px;font-weight:600;color:var(--verde);margin-bottom:10px}
+.plano.dest .tag{color:var(--marca)}
+.plano h3{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.plano>p{color:var(--cinza);font-size:15px;min-height:44px}.plano.dest>p{color:#a9aea9}
+.preco{margin:22px 0 4px;display:flex;align-items:baseline;gap:6px}
+.preco b{font-size:46px;letter-spacing:-.04em;font-weight:600;line-height:1}.preco span{color:var(--cinza);font-size:15px}
+.plano.dest .preco span{color:#a9aea9}
+.cobra{font-size:14px;color:var(--cinza);min-height:21px}.plano.dest .cobra{color:#a9aea9}
+.plano ul{list-style:none;margin:22px 0 26px;display:grid;gap:10px;font-size:15px}
+.plano li{display:flex;gap:10px}.plano li::before{content:"✓";color:var(--verde);font-weight:700}.plano.dest li::before{color:var(--marca)}
+.plano .btn{margin-top:auto;justify-content:center}
+.plano.dest .btn{background:var(--marca);color:var(--tinta)}
+.planos-obs{color:var(--cinza);font-size:14px;margin-top:20px}
+@media (max-width:1000px){.at{grid-template-columns:1fr}.planos{grid-template-columns:1fr}}
+@media (max-width:640px){.at-fun{grid-template-columns:1fr}.at-cel{width:44%;right:-6px}}
 @media (max-width:1000px){.ag{grid-template-columns:1fr;gap:40px}}
 @media (max-width:640px){.inclui{grid-template-columns:1fr}.passos{grid-template-columns:1fr}.cal{padding:16px}.cal-grade>div b{font-size:8.5px;padding:2px 3px}}
 @media (max-width:1000px){
@@ -306,7 +345,7 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 <header id="topo">
   <div class="wrap topo">
     <a href="#" class="marca"><img src="icone-app.png" alt="">Clic Redes</a>
-    <nav class="menu"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#agencia">Agência</a><a href="#orcamento">Orçamento</a><a href="#perguntas">Dúvidas</a></nav>
+    <nav class="menu"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#agencia">Agência</a><a href="#atende">Clic Atende</a><a href="#planos">Planos</a><a href="#orcamento">Orçamento</a><a href="#perguntas">Dúvidas</a></nav>
     <a href="#orcamento" class="btn btn-tinta">Começar projeto <span class="seta">↗</span></a>
   </div>
 </header>
@@ -412,11 +451,80 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
     </div>
   </section>
 
+  <section id="atende" style="padding-top:20px">
+    <div class="wrap">
+      <div class="num">04 · Clic Atende</div>
+      <div class="at">
+        <div>
+          <span class="selo"><i></i>Feito por nós, rodando hoje</span>
+          <h2>Seu WhatsApp responde <span class="serif">até quando você não pode.</span></h2>
+          <p class="lead">O Clic Atende é o nosso programa de atendimento automático. O cliente manda "oi" e já recebe as boas-vindas com botões para tocar: preços, horários, endereço ou falar com uma pessoa.</p>
+          <div class="at-fun">
+            <div><strong>Botões clicáveis</strong><small>Ninguém precisa digitar número de opção.</small></div>
+            <div><strong>Até 10 números</strong><small>Atendimento, pedidos e vendas no mesmo lugar.</small></div>
+            <div><strong>Campanhas</strong><small>Envie novidades para até 150 contatos por vez.</small></div>
+            <div><strong>Uma pessoa assume</strong><small>O robô pausa quando alguém da equipe entra.</small></div>
+          </div>
+          <div class="at-acoes">
+            <a href="atende/" class="btn btn-tinta">Testar 24 horas grátis <span class="seta">↗</span></a>
+            <a href="#planos" class="btn btn-linha">Ver planos</a>
+          </div>
+          <p class="at-nota">Para Windows 10 ou 11. Serve para qualquer negócio: você escreve as mensagens do seu jeito.</p>
+        </div>
+        <div class="at-palco">
+          <div class="janela"><div class="barra"><i></i><i></i><i></i><span>Clic Atende · Resposta automática</span></div><img src="img/atende-janela.jpg" alt="Tela de respostas automáticas do Clic Atende" loading="lazy"></div>
+          <div class="at-cel"><img src="img/atende-chat.jpg" alt="Conversa de teste do Clic Atende com botões" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planos" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cab">
+        <div><div class="num">05 · Planos</div><h2>Escolha o plano. <span class="serif">Quanto mais tempo, menos você paga.</span></h2></div>
+        <p>Sem fidelidade no mensal. No semestral e no anual, o desconto já vem no valor.</p>
+      </div>
+      <div class="troca" role="group" aria-label="Período">
+        <button type="button" aria-pressed="true" data-per="m">Mensal</button>
+        <button type="button" aria-pressed="false" data-per="s">Semestral <em>-15%</em></button>
+        <button type="button" aria-pressed="false" data-per="a">Anual <em>-25%</em></button>
+      </div>
+      <div class="planos">
+        <div class="plano">
+          <div class="tag">Robô de WhatsApp</div><h3>Clic Atende</h3>
+          <p>Boas-vindas e respostas automáticas no seu WhatsApp.</p>
+          <div class="preco" data-m="79" data-s="67" data-a="59"><b>R$ 79</b><span>/mês</span></div>
+          <div class="cobra" data-m="Cobrado todo mês" data-s="R$ 402 a cada 6 meses" data-a="R$ 708 por ano">Cobrado todo mês</div>
+          <ul><li>Até 10 números conectados</li><li>Boas-vindas com botões</li><li>Respostas automáticas ilimitadas</li><li>Campanhas de até 150 contatos</li><li>24 horas de teste grátis</li></ul>
+          <a href="atende/" class="btn btn-linha">Testar grátis</a>
+        </div>
+        <div class="plano dest">
+          <div class="tag">Mais completo</div><h3>Redes + Atende</h3>
+          <p>Instagram, Facebook, TikTok e YouTube cuidados por nós, com o Clic Atende incluso.</p>
+          <div class="preco" data-m="1.490" data-s="1.267" data-a="1.118"><b>R$ 1.490</b><span>/mês</span></div>
+          <div class="cobra" data-m="Cobrado todo mês" data-s="R$ 7.602 a cada 6 meses" data-a="R$ 13.416 por ano">Cobrado todo mês</div>
+          <ul><li>As 4 redes no calendário do mês</li><li>16 posts e reels por mês</li><li>Stories toda semana</li><li>Mensagens respondidas</li><li>Clic Atende incluso</li><li>Relatório mensal</li></ul>
+          <a href="https://wa.me/5541995906901?text=Ol%C3%A1!%20Quero%20o%20plano%20Redes%20%2B%20Atende%20do%20Clic." target="_blank" rel="noopener" class="btn">Quero esse plano <span class="seta">↗</span></a>
+        </div>
+        <div class="plano">
+          <div class="tag">Agência de redes</div><h3>Redes Essencial</h3>
+          <p>Instagram e Facebook sempre em dia, sem você correr atrás.</p>
+          <div class="preco" data-m="890" data-s="757" data-a="668"><b>R$ 890</b><span>/mês</span></div>
+          <div class="cobra" data-m="Cobrado todo mês" data-s="R$ 4.542 a cada 6 meses" data-a="R$ 8.016 por ano">Cobrado todo mês</div>
+          <ul><li>Instagram e Facebook</li><li>12 posts e reels por mês</li><li>Stories toda semana</li><li>Mensagens respondidas</li><li>Relatório mensal</li></ul>
+          <a href="https://wa.me/5541995906901?text=Ol%C3%A1!%20Quero%20o%20plano%20Redes%20Essencial%20do%20Clic." target="_blank" rel="noopener" class="btn btn-tinta">Quero esse plano <span class="seta">↗</span></a>
+        </div>
+      </div>
+      <p class="planos-obs">Sites, aplicativos e sistemas têm orçamento sob medida: monte o seu logo abaixo.</p>
+    </div>
+  </section>
+
   <section id="orcamento" style="padding-top:20px">
     <div class="wrap">
       <div class="orc">
         <div>
-          <div class="num">04 · Orçamento</div>
+          <div class="num">06 · Orçamento</div>
           <h2>Monte seu projeto <span class="serif">em 1 minuto.</span></h2>
           <div class="etapa">
             <h4>1. O que você precisa?</h4>
@@ -425,6 +533,7 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
               <button aria-pressed="false" data-v="App Android">App Android<small>publicado na Play Store</small></button>
               <button aria-pressed="false" data-v="Sistema">Sistema<small>lista, reservas, painel</small></button>
               <button aria-pressed="false" data-v="Redes sociais em dia">Redes sociais em dia<small>Instagram, Facebook, TikTok e YouTube</small></button>
+              <button aria-pressed="false" data-v="Clic Atende">Clic Atende<small>robô de WhatsApp</small></button>
               <button aria-pressed="false" data-v="Ainda não sei">Ainda não sei<small>me ajuda a decidir</small></button>
             </div>
           </div>
@@ -454,12 +563,13 @@ h1 .ln>span{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 
   <section id="perguntas" style="padding-top:20px">
     <div class="wrap faq">
-      <div><div class="num">05 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
+      <div><div class="num">07 · Dúvidas</div><h2>Perguntas <span class="serif">frequentes.</span></h2></div>
       <div>
         <details open><summary>Quanto custa um site ou aplicativo?</summary><p>Depende do que o projeto precisa ter. Depois de uma conversa rápida, você recebe uma proposta com valor fechado e o que está incluso, sem surpresa no meio do caminho.</p></details>
         <details><summary>Vocês publicam o app na Google Play?</summary><p>Sim. Cuidamos de tudo: ícone, textos da loja, política de privacidade, testes e publicação. O Pet em Dia e a Comunidade Liberal foram publicados assim.</p></details>
         <details><summary>Eu consigo ver antes de ficar pronto?</summary><p>Sempre. Você vê as telas antes de qualquer coisa ir ao ar e acompanha cada etapa testando no seu próprio celular.</p></details>
         <details><summary>Dá para começar pequeno e crescer depois?</summary><p>Dá, e é o que recomendamos. Começamos pelo essencial, colocamos no ar e vamos adicionando funções conforme o seu negócio pede.</p></details>
+        <details><summary>O Clic Atende usa o WhatsApp oficial?</summary><p>Ele conecta o seu WhatsApp normal pelo QR Code, como o WhatsApp Web. É simples e funciona em qualquer número, mas, como todo programa desse tipo, o WhatsApp pode desconectar ou restringir o número. Por isso o teste grátis: você vê funcionando antes de assinar, e a gente ajuda a reconectar quando precisar.</p></details>
         <details><summary>E depois que estiver no ar?</summary><p>Você continua falando direto com quem fez o projeto, para ajustes, novidades e qualquer dúvida.</p></details>
       </div>
     </div>
@@ -632,6 +742,11 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   };
   addEventListener("scroll", pintar, { passive: true }); pintar();
 })();
+</script>
+<script>
+(function(){var bs=document.querySelectorAll('.troca button');bs.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.per;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+document.querySelectorAll('.preco').forEach(function(p){p.querySelector('b').textContent='R$ '+p.dataset[k]});
+document.querySelectorAll('.cobra').forEach(function(c){c.textContent=c.dataset[k]})})})})();
 </script>
 </body>
 </html>
