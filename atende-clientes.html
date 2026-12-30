@@ -37,7 +37,7 @@
   .acoes{display:flex;gap:8px;flex-wrap:wrap}
   .vazio{border:1px dashed var(--borda);border-radius:12px;padding:36px 20px;text-align:center;color:var(--suave)}
   dialog{border:0;border-radius:14px;padding:22px;width:min(480px,calc(100vw - 24px));color:inherit;box-shadow:0 20px 60px #0b122040}dialog::backdrop{background:#0b122080}
-  .planos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+  .planos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}@media(max-width:520px){.planos{grid-template-columns:1fr 1fr}}
   .planos button{font:inherit;padding:14px 8px;border:1px solid var(--borda);border-radius:11px;background:#fff;color:inherit;cursor:pointer}.planos b{display:block;font-size:17px}.planos span{font-size:13px;color:var(--suave)}
   .planos button[aria-pressed=true]{border-color:var(--marca);background:#e6f4f2}
   .pe{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
@@ -56,7 +56,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = supabase.createClient("https://ochesgabptfapmogxmvv.supabase.co", "sb_publishable_J06qsVfOBpm4LdMu-hmkiQ_LO7TIyfE");
-const DIA = 864e5, PLANO = { "30d": "30 dias", "6m": "6 meses", "1a": "1 ano" }, tela = document.getElementById("tela");
+const DIA = 864e5, PLANO = { "1d": "1 dia", "30d": "30 dias", "6m": "6 meses", "1a": "1 ano" }, PRECO = { "30d": 30, "6m": 159, "1a": 299 }, tela = document.getElementById("tela");
 let lista = [], filtro = "", busca = "";
 
 // ---- ajudas ----
@@ -82,11 +82,11 @@ function sit(c) {
 
 // ---- liberar prazo ----
 function liberar(c) {
-  let p = "30d"; const er = el("p", { className: "erro" }), ate = el("p", { className: "sub", style: "margin:0" }), valor = el("input", { inputMode: "decimal", placeholder: "Opcional", value: c.valor ?? "" }), caixa = el("div", { className: "planos" });
+  let p = PRECO[c.plano] ? c.plano : "30d"; const er = el("p", { className: "erro" }), ate = el("p", { className: "sub", style: "margin:0" }), valor = el("input", { inputMode: "decimal", placeholder: "Opcional", value: String(c.valor ?? PRECO[p]).replace(".", ",") }), caixa = el("div", { className: "planos" });
   const base = Math.max(Date.now(), c.vence_em ? new Date(c.vence_em) : 0);
   function pinta() {
-    caixa.replaceChildren(...Object.entries(PLANO).map(([k, t]) => { const b = el("button", { type: "button", onclick: () => { p = k; pinta(); } }, el("b", { textContent: t })); b.setAttribute("aria-pressed", p === k); return b; }));
-    const d = new Date(base); if (p === "30d") d.setDate(d.getDate() + 30); else d.setMonth(d.getMonth() + (p === "6m" ? 6 : 12));
+    caixa.replaceChildren(...Object.entries(PLANO).map(([k, t]) => { const b = el("button", { type: "button", onclick: () => { p = k; valor.value = PRECO[k] ?? ""; pinta(); } }, el("b", { textContent: t }), el("span", { textContent: PRECO[k] ? reais(PRECO[k]) : "Para teste" })); b.setAttribute("aria-pressed", p === k); return b; }));
+    const d = new Date(base); if (p === "1d" || p === "30d") d.setDate(d.getDate() + (p === "1d" ? 1 : 30)); else d.setMonth(d.getMonth() + (p === "6m" ? 6 : 12));
     ate.textContent = "Vai funcionar até " + dia(d) + (base > Date.now() + 6e4 ? ", somando os dias que ele ainda tem." : ".");
   }
   pinta();
@@ -130,7 +130,7 @@ function desenha() {
   document.getElementById("linhas").replaceChildren(...(l.length ? l.map(([c, s]) => el("div", { className: "linha" },
     el("div", {}, el("div", { className: "nome", textContent: c.nome }), el("small", {}, "Nº " + num(c.numero) + " · ", el("a", { href: "https://wa.me/" + c.contato, target: "_blank", rel: "noopener", textContent: fone(c.contato) })), c.obs ? el("small", { textContent: c.obs }) : null),
     el("div", {}, el("span", { className: "selo " + s.c, textContent: s.t }), el("small", { style: "margin-top:5px", textContent: (s.ate > Date.now() ? "Até " : "Acabou em ") + dia(s.ate) })),
-    el("div", {}, c.plano ? PLANO[c.plano] + (c.valor != null ? ", " + reais(c.valor) : "") : "Sem plano", el("small", { textContent: "Aberto " + faz(c.visto_em) })),
+    el("div", {}, c.plano ? PLANO[c.plano] + (c.valor != null && c.plano !== "1d" ? ", " + reais(c.valor) : "") : "Sem plano", el("small", { textContent: "Aberto " + faz(c.visto_em) })),
     el("div", { className: "acoes" }, botao(c.vence_em ? "Renovar" : "Liberar", () => liberar(c), "principal"), botao("Editar", () => editar(c)))))
     : [el("div", { className: "vazio", textContent: lista.length ? "Ninguém com este filtro." : "Ainda não há clientes. Quem instalar o Clic Atende e começar o teste aparece aqui sozinho." })]));
 }
